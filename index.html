@@ -1,4 +1,765 @@
- return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5R4N4C8H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="google-site-verification" content="jk0rf5SxJxyMAfMVlKw6SD00NQ8ApGlO6F61q4WOhxQ" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free BaZi Calculator &amp; Five Elements Guide | BaZi Elements</title>
+  <meta name="description" content="Explore your BaZi birth chart, Day Master, Five Elements, daily timing windows, colors, space cues, and grounded mindset anchors for free.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bazi-elements.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free BaZi Calculator &amp; Five Elements Guide">
+  <meta property="og:description" content="Discover your Four Pillars, Day Master, Five Elements, symbolic colors, and personal harmony guide.">
+  <meta property="og:url" content="https://bazi-elements.pages.dev/">
+  <style>
+  :root{
+    --bg:#faf7f2;
+    --surface:#ffffff;
+    --surface-soft:#f3ede2;
+    --ink:#1e2421;
+    --muted:#5b665f;
+    --jade:#1e463a;
+    --jade-soft:#e8f1ed;
+    --gold:#b57635;
+    --border:#e2dbd0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;
+    line-height:1.6;
+  }
+  header,main,footer{max-width:1050px;margin:auto;padding:24px}
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--border);
+    color:var(--jade);
+    font-size:24px;
+  }
+  .header-left{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .lang-switch{display:inline-flex;border:1px solid var(--border);border-radius:999px;background:var(--surface);padding:3px;gap:2px}
+  .lang-btn{
+    background:transparent;
+    color:var(--muted);
+    border:0;
+    border-radius:999px;
+    padding:6px 14px;
+    margin:0;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .lang-btn.active{background:var(--jade);color:#fff}
+  small,.eyebrow,label,p,select,input,button,li{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Arial,sans-serif}
+  small,p{color:var(--muted);line-height:1.65}
+  small{font-size:12px}
+  .hero{
+    text-align:center;
+    padding:34px 14px 26px;
+    background:radial-gradient(ellipse at top,rgba(181,118,53,0.12),transparent 72%);
+    border-radius:20px;
+  }
+  h1{font-weight:normal;font-size:clamp(32px,5vw,52px);margin:14px 0 10px;color:var(--jade);line-height:1.15}
+  h2,h3{font-weight:normal;margin:8px 0;color:var(--ink)}
+  .eyebrow{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+  .panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+    margin-bottom:16px;
+    box-shadow:0 8px 24px rgba(30,36,33,0.04);
+  }
+  .fields,.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+  label{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:0.4px;margin-bottom:7px}
+  input,select{
+    width:100%;
+    background:var(--bg);
+    border:1px solid var(--border);
+    color:var(--ink);
+    border-radius:9px;
+    padding:11px 12px;
+    font-size:14px;
+  }
+  input:focus,select:focus{outline:none;border-color:var(--jade);background:#fff}
+
+  .pillars-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin-top:14px;
+  }
+  .pillar-card{
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+    text-align:center;
+  }
+  .pillar-card.dm{border:1.5px solid var(--gold);background:#fffcf7}
+  .pillar-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .pillar-card.dm .pillar-label{color:var(--gold)}
+  .pillar-char{font-family:Georgia,serif;font-size:24px;color:var(--jade);margin:4px 0 2px}
+  .pillar-meta{font-size:12px;color:var(--muted)}
+  .el-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:12px;color:var(--muted)}
+  .el-chip{background:var(--surface-soft);border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+
+  .number{font-size:28px;font-weight:700;color:var(--jade);margin:10px 0}
+  .swatch{display:inline-block;width:38px;height:38px;border-radius:50%;margin:4px 6px 4px 0;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.12)}
+  .offer{
+    background:linear-gradient(135deg,var(--jade-soft),var(--surface-soft));
+    border-color:#c8d8d0;
+  }
+  button{
+    background:var(--jade);
+    color:#fff;
+    border:0;
+    border-radius:9px;
+    padding:12px 20px;
+    font-weight:700;
+    cursor:pointer;
+    margin-right:8px;
+    margin-top:6px;
+  }
+  button.secondary{background:#fff;color:var(--jade);border:1px solid var(--jade)}
+  footer{text-align:center;border-top:1px solid var(--border);margin-top:16px}
+  .elements{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:20px 0 12px}
+  .elements span{font:12px Arial;text-align:center;color:var(--muted)}
+  .elements b{display:grid;place-items:center;border-radius:50%;width:42px;height:42px;margin:0 auto 6px;font:21px Georgia;color:#fff}
+  #anchor{font:italic 21px Georgia,serif;color:var(--jade);margin:8px 0}
+  ol{padding-left:20px;margin:8px 0}
+  li{margin-bottom:6px;color:var(--ink)}
+  #extra{margin-top:14px;padding-top:12px;border-top:1px solid rgba(30,70,58,0.15)}
+
+  @media screen and (max-width:600px){
+    header,main,footer{padding:14px}
+    .fields,.results{grid-template-columns:1fr}
+    .pillars-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    input,select{
+      font-size:16px;
+      min-width:0;
+      min-height:44px;
+    }
+    .panel{padding:16px}
+    h1{font-size:32px}
+  }
+
+  @media print{
+    body,.panel{background:#fff;color:#000;box-shadow:none}
+    button,.lang-switch{display:none}
+  }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <span id="brandTitle">◉ BaZi Elements</span>
+    <small id="headerSub">FIVE ELEMENTS · WU XING</small>
+  </div>
+  <div class="lang-switch" role="group" aria-label="Language switch">
+    <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+    <button type="button" class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <svg width="164" height="164" viewBox="0 0 200 200" aria-label="Five Elements emblem">
+      <circle cx="100" cy="100" r="94" fill="none" stroke="#b57635"/>
+      <circle cx="100" cy="100" r="83" fill="none" stroke="#b57635"/>
+      <path d="M100 27 L169 77 L143 159 L57 159 L31 77 Z M100 27 L143 159 L31 77 L169 77 L57 159 Z" stroke="#b57635" fill="none"/>
+      <g font-size="11" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" fill="#fff">
+        <circle cx="100" cy="27" r="16" fill="#3a7d5c"/><text x="100" y="31">W</text>
+        <circle cx="169" cy="77" r="16" fill="#c85a32"/><text x="169" y="81">F</text>
+        <circle cx="143" cy="159" r="16" fill="#b88b4a"/><text x="143" y="163">E</text>
+        <circle cx="57" cy="159" r="16" fill="#7a8288"/><text x="57" y="163">M</text>
+        <circle cx="31" cy="77" r="16" fill="#2f6690"/><text x="31" y="81">WT</text>
+      </g>
+      <circle cx="100" cy="100" r="28" fill="#1e463a"/>
+      <path d="M100 72 A28 28 0 0 1 100 128 A14 14 0 0 1 100 100 A14 14 0 0 0 100 72" fill="#faf7f2"/>
+      <circle cx="100" cy="86" r="4" fill="#1e463a"/>
+      <circle cx="100" cy="114" r="4" fill="#faf7f2"/>
+    </svg>
+    <div class="eyebrow" id="heroEyebrow"></div>
+    <h1 id="heroTitle"></h1>
+    <p id="heroDesc"></p>
+    <div class="elements" id="heroElements"></div>
+    <small id="heroNote"></small>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow" id="sec1Eyebrow"></div>
+    <h2 id="sec1Title"></h2>
+    <div class="fields">
+      <div><label for="bd" id="lblBd"></label><input id="bd" type="date"></div>
+      <div><label for="bt" id="lblBt"></label><input id="bt" type="time"></div>
+      <div><label for="tz" id="lblTz"></label><select id="tz"></select></div>
+      <div><label for="pd" id="lblPd"></label><input id="pd" type="date"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow" id="sec2Eyebrow"></div>
+    <h2 id="sec2Title"></h2>
+    <div class="fields">
+      <div><label for="cl" id="lblCl"></label><select id="cl"></select></div>
+      <div><label for="di" id="lblDi"></label><select id="di"></select></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow" id="sec3Eyebrow"></div>
+    <h2 id="sec3Title"></h2>
+    <div class="fields">
+      <div><label for="ge" id="lblGe"></label><select id="ge"></select></div>
+      <div><label for="ap" id="lblAp"></label><select id="ap"></select></div>
+      <div><label for="goal" id="lblGoal"></label><select id="goal"></select></div>
+      <div><label for="mi" id="lblMi"></label><select id="mi"></select></div>
+    </div>
+  </section>
+
+  <section aria-live="polite">
+    <div class="panel">
+      <div class="eyebrow" id="theme"></div>
+      <h2 id="greeting"></h2>
+      <p id="intro"></p>
+      <div class="pillars-row" id="pillarsRow"></div>
+      <div class="el-strip" id="elStrip"></div>
+    </div>
+
+    <div class="results">
+      <div class="panel">
+        <div class="eyebrow" id="card1Eyebrow"></div>
+        <h3 id="card1Title"></h3>
+        <div class="number" id="window"></div>
+        <p id="dateout"></p>
+        <p id="timingNote"></p>
+      </div>
+      <div class="panel">
+        <div class="eyebrow" id="card2Eyebrow"></div>
+        <h3 id="card2Title"></h3>
+        <div id="swatches"></div>
+        <h3 id="colors"></h3>
+        <p id="wardrobe"></p>
+      </div>
+      <div class="panel">
+        <div class="eyebrow" id="card3Eyebrow"></div>
+        <h3 id="card3Title"></h3>
+        <div class="number" id="direction"></div>
+        <p id="setting"></p>
+      </div>
+      <div class="panel">
+        <div class="eyebrow" id="card4Eyebrow"></div>
+        <h3 id="card4Title"></h3>
+        <p id="anchor"></p>
+        <p id="action"></p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow" id="stepsEyebrow"></div>
+      <h3 id="stepsTitle"></h3>
+      <ol id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="panel offer">
+    <div class="eyebrow" id="offerEyebrow"></div>
+    <h2 id="offerTitle"></h2>
+    <p id="offerDesc"></p>
+    <div class="number" id="offerPrice"></div>
+    <button type="button" id="preview" aria-expanded="false"></button>
+    <button type="button" class="secondary" id="printBtn" onclick="window.print()"></button>
+    <div id="extra" hidden>
+      <p id="extraList"></p>
+      <small id="extraNote"></small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <h2 id="footerTitle"></h2>
+  <p id="footerTagline"></p>
+  <small id="footerDisclaimer"></small>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let currentLang = 'en';
+let previewOpen = false;
+
+const STEMS = [
+  { cn:'甲', en:'Jia',  el:'Wood',  y:'Yang', yZh:'阳', elZh:'木' },
+  { cn:'乙', en:'Yi',   el:'Wood',  y:'Yin',  yZh:'阴', elZh:'木' },
+  { cn:'丙', en:'Bing', el:'Fire',  y:'Yang', yZh:'阳', elZh:'火' },
+  { cn:'丁', en:'Ding', el:'Fire',  y:'Yin',  yZh:'阴', elZh:'火' },
+  { cn:'戊', en:'Wu',   el:'Earth', y:'Yang', yZh:'阳', elZh:'土' },
+  { cn:'己', en:'Ji',   el:'Earth', y:'Yin',  yZh:'阴', elZh:'土' },
+  { cn:'庚', en:'Geng', el:'Metal', y:'Yang', yZh:'阳', elZh:'金' },
+  { cn:'辛', en:'Xin',  el:'Metal', y:'Yin',  yZh:'阴', elZh:'金' },
+  { cn:'壬', en:'Ren',  el:'Water', y:'Yang', yZh:'阳', elZh:'水' },
+  { cn:'癸', en:'Gui',  el:'Water', y:'Yin',  yZh:'阴', elZh:'水' }
+];
+
+const BRANCHES = [
+  { cn:'子', en:'Zi',   animal:'Rat',     animalZh:'鼠', el:'Water', elZh:'水' },
+  { cn:'丑', en:'Chou', animal:'Ox',      animalZh:'牛', el:'Earth', elZh:'土' },
+  { cn:'寅', en:'Yin',  animal:'Tiger',   animalZh:'虎', el:'Wood',  elZh:'木' },
+  { cn:'卯', en:'Mao',  animal:'Rabbit',  animalZh:'兔', el:'Wood',  elZh:'木' },
+  { cn:'辰', en:'Chen', animal:'Dragon',  animalZh:'龙', el:'Earth', elZh:'土' },
+  { cn:'巳', en:'Si',   animal:'Snake',   animalZh:'蛇', el:'Fire',  elZh:'火' },
+  { cn:'午', en:'Wu',   animal:'Horse',   animalZh:'马', el:'Fire',  elZh:'火' },
+  { cn:'未', en:'Wei',  animal:'Goat',    animalZh:'羊', el:'Earth', elZh:'土' },
+  { cn:'申', en:'Shen', animal:'Monkey',  animalZh:'猴', el:'Metal', elZh:'金' },
+  { cn:'酉', en:'You',  animal:'Rooster', animalZh:'鸡', el:'Metal', elZh:'金' },
+  { cn:'戌', en:'Xu',   animal:'Dog',     animalZh:'狗', el:'Earth', elZh:'土' },
+  { cn:'亥', en:'Hai',  animal:'Pig',     animalZh:'猪', el:'Water', elZh:'水' }
+];
+
+const REL = {
+  Wood:  { resource:'Water', output:'Fire',  wealth:'Earth', power:'Metal', peer:'Wood'  },
+  Fire:  { resource:'Wood',  output:'Earth', wealth:'Metal', power:'Water', peer:'Fire'  },
+  Earth: { resource:'Fire',  output:'Metal', wealth:'Water', power:'Wood',  peer:'Earth' },
+  Metal: { resource:'Earth', output:'Water', wealth:'Wood',  power:'Fire',  peer:'Metal' },
+  Water: { resource:'Metal', output:'Wood',  wealth:'Fire',  power:'Earth', peer:'Water' }
+};
+
+const I18N = {
+  en: {
+    pageTitle: 'Free BaZi Calculator & Five Elements Guide | BaZi Elements',
+    brandTitle: '◉ BaZi Elements',
+    headerSub: 'FIVE ELEMENTS · WU XING',
+    heroEyebrow: 'Heaven · Earth · Human Harmony',
+    heroTitle: 'Free BaZi Calculator & Five Elements Guide',
+    heroDesc: 'Find your moment of harmony with grounded BaZi timing, elemental color cues, and calm preparation.',
+    heroElements: [
+      { char:'W',  name:'Wood',  color:'#3a7d5c' },
+      { char:'F',  name:'Fire',  color:'#c85a32' },
+      { char:'E',  name:'Earth', color:'#b88b4a' },
+      { char:'M',  name:'Metal', color:'#7a8288' },
+      { char:'WT', name:'Water', color:'#2f6690' }
+    ],
+    heroNote: '100% Free · No sign-up required · Updates live in your browser',
+    sec1Eyebrow: '01 / Heaven',
+    sec1Title: 'Your birth & your moment',
+    lblBd: 'Birth date',
+    lblBt: 'Birth time (optional for Hour Pillar)',
+    lblTz: 'Time zone for planned event',
+    lblPd: 'Planned date',
+    tzOptions: [
+      ['Local time', 'Local time'],
+      ['America/New_York', 'America/New_York'],
+      ['America/Los_Angeles', 'America/Los_Angeles'],
+      ['Europe/London', 'Europe/London'],
+      ['Asia/Shanghai', 'Asia/Shanghai'],
+      ['Australia/Sydney', 'Australia/Sydney']
+    ],
+    sec2Eyebrow: '02 / Earth',
+    sec2Title: 'Your surroundings',
+    lblCl: 'Birth region climate',
+    clOptions: [
+      ['balanced', 'Balanced / Temperate'],
+      ['coastal',  'Coastal / Humid'],
+      ['warm',     'Warm / Sunny'],
+      ['cool',     'Cool / Northern']
+    ],
+    lblDi: 'Destination / Direction',
+    diOptions: [
+      ['east',   'East'],
+      ['south',  'South'],
+      ['west',   'West'],
+      ['north',  'North'],
+      ['remote', 'Online / Remote']
+    ],
+    sec3Eyebrow: '03 / Human Harmony',
+    sec3Title: 'What matters to you today?',
+    lblGe: 'Gender polarity',
+    geOptions: [
+      ['neutral',   'Prefer not to say / Balanced'],
+      ['female',    'Female'],
+      ['male',      'Male'],
+      ['nonbinary', 'Non-binary']
+    ],
+    lblAp: 'Preferred approach',
+    apOptions: [
+      ['balanced', 'Balanced'],
+      ['active',   'Direct & proactive'],
+      ['gentle',   'Gentle & receptive']
+    ],
+    lblGoal: 'Your intention',
+    goalOptions: [
+      ['meeting',   'Important meeting'],
+      ['interview', 'Job interview'],
+      ['love',      'Date / Relationship'],
+      ['travel',    'Travel'],
+      ['growth',    'Personal growth'],
+      ['business',  'Business discussion']
+    ],
+    lblMi: 'Current mindset',
+    miOptions: [
+      ['anxious', 'Anxious / Overthinking'],
+      ['ready',   'Confident / Ready'],
+      ['stuck',   'Hesitant / Stuck'],
+      ['tired',   'Exhausted']
+    ],
+    pillarNames: { year:'Year', month:'Month', day:'Day ★', hour:'Hour' },
+    missingHourTitle: 'Add birth time',
+    elNames: { Wood:'Wood', Fire:'Fire', Earth:'Earth', Metal:'Metal', Water:'Water' },
+    dayMasterChip: (y, el) => `Day Master: <strong>${y} ${el}</strong>`,
+    dmLabel: (stem) => `${stem.y} ${stem.el} (${stem.en})`,
+    elStyles: {
+      Wood:  { title:'Wood · Growth & Clarity',  colors:'Forest Green / Sage',     swatches:['#3a7d5c','#9ab39f'], wardrobe:'Wear breathable cotton or linen with a sage or forest green piece to keep your thoughts fresh and unhurried.' },
+      Fire:  { title:'Fire · Warmth & Presence', colors:'Terracotta / Warm Amber', swatches:['#c85a32','#d5b67c'], wardrobe:'Bring in a warm terracotta or amber accent—like a shirt, scarf, or watch detail—to add steady warmth.' },
+      Earth: { title:'Earth · Grounded Poise',   colors:'Sand / Warm Ochre',       swatches:['#b88b4a','#dfd3be'], wardrobe:'Choose soft sand, oat, or warm ochre layers to look composed, reliable, and easy to trust.' },
+      Metal: { title:'Metal · Crisp Focus',      colors:'Ivory / Cool Slate',      swatches:['#ebe5d8','#7a8288'], wardrobe:'Go for clean lines in ivory or slate grey to sharpen boundaries and keep details tidy.' },
+      Water: { title:'Water · Calm Flow',        colors:'Deep Navy / Slate Blue',  swatches:['#2f6690','#7f98ad'], wardrobe:'Reach for navy or deep slate with fluid fabric to stay adaptable when plans shift mid-conversation.' }
+    },
+    dirInfo: {
+      east:   { el:'Wood',  label:'East · Wood',   setting:'Sit or walk facing a lighter, open spot with natural daylight; keep your immediate desk space clear for fresh ideas.' },
+      south:  { el:'Fire',  label:'South · Fire',  setting:'Choose a well-lit, welcoming spot without harsh glare behind you so your expression comes across naturally.' },
+      west:   { el:'Metal', label:'West · Metal',  setting:'Keep notes, agendas, or key facts neatly arranged before you start—order helps you speak with quiet authority.' },
+      north:  { el:'Water', label:'North · Water', setting:'Pick a quieter corner where you can listen without interruption and read the room before committing.' },
+      remote: { el:'Earth', label:'Your Space',    setting:'Set up on a steady surface facing soft front light, close extra tabs, and give yourself two quiet minutes before joining.' }
+    },
+    moods: {
+      anxious: ['Move with intention, not pressure.', 'Nerves usually mean you care about showing up well—let preparation carry the weight instead of over-rehearsing.', 'I can take one clear step at a time.',      'Write down your core takeaway before you begin so you do not lose the thread.'],
+      ready:   ['Let confidence meet patience.',      'Your readiness sets a strong tone—leaving space for the other person to speak makes your point land even stronger.',  'I can be prepared and still stay curious.', 'Pause for two beats before answering key questions.'],
+      stuck:   ['Clarity begins with a small step.',  'You do not need the whole map mapped out to start—one honest, low-pressure move often unlocks the rest.',         'I can begin without knowing every answer.','Pick one small, reversible step you can finish today.'],
+      tired:   ['Give yourself room to restore.',     'When energy is stretched, pacing yourself is wisdom, not falling behind. Protect your bandwidth for what counts.',    'Rest is part of moving forward.',          'Trim extra errands and keep your opening clear and concise.']
+    },
+    climate: {
+      balanced: 'Your temperate background pairs naturally with balanced textures and familiar comforts.',
+      coastal:  'Coming from a coastal, airy setting, light and breathable layers help you feel at ease.',
+      warm:     'Growing up in warmer, sunnier weather makes airy fabrics and unhurried pacing especially helpful.',
+      cool:     'Growing up in a cooler climate means a comforting warm layer or warm drink beforehand can help you settle in.'
+    },
+    goals: {
+      meeting:   'Pick three key points you want the room to walk away remembering.',
+      interview: 'Prepare one concrete story that shows how you solve problems calmly.',
+      love:      'Bring one genuine, open-ended question rather than a mental checklist.',
+      travel:    'Confirm route timing, weather, and essential documents ahead of time.',
+      growth:    'Choose one focused habit or task you can complete without rushing.',
+      business:  'Clarify numbers, scope, and next steps before agreeing to terms.'
+    },
+    relationText: {
+      resource: (planEl, dmEl) => `Supportive Resource day (${planEl} nourishes ${dmEl})`,
+      wealth:   (planEl, dmEl) => `Action & Reward day (${planEl} aligns with ${dmEl})`,
+      output:   (planEl, dmEl) => `Expressive day (${planEl} sparks clarity for ${dmEl})`,
+      power:    (planEl, dmEl) => `High-focus day (${planEl} brings structure—pace yourself)`,
+      peer:     (planEl, dmEl) => `Companion energy (${planEl} day alongside ${dmEl} Day Master)`
+    },
+    genderCue: {
+      yangDirect: 'With Yang alignment and a direct flow, taking a clear first step builds momentum quickly.',
+      yinObserve: 'With Yin alignment and an observant flow, timing your response after reading the room works in your favor.',
+      balanced:   'Pairing steady preparation with thoughtful timing keeps your energy balanced.'
+    },
+    chosenDayFallback: 'Your chosen day',
+    timingNoteFmt: (relText, styleTitle) => `${relText}. Built around ${styleTitle}.`,
+    card1Eyebrow: 'Heaven / Timing',
+    card1Title: 'Your Golden Window',
+    card2Eyebrow: 'Five Elements / Personal style',
+    card2Title: 'Wardrobe & Color Cues',
+    card3Eyebrow: 'Earth / Space',
+    card3Title: 'Direction & Setting',
+    card4Eyebrow: 'Human Harmony / Mindset',
+    card4Title: 'Your Inner Compass',
+    stepsEyebrow: 'Action / Ritual',
+    stepsTitle: 'Three small steps before you go',
+    stepMiddle: 'Take one calm breath and check your posture before stepping in.',
+    stepApproach: {
+      active:   'Open with your clear intention and a specific next step.',
+      gentle:   'Listen attentively first, then share your perspective with warmth.',
+      balanced: 'Stay steady on your key points while leaving room to adapt.'
+    },
+    offerEyebrow: '2027 · Fire Goat',
+    offerTitle: 'Free Personal Harmony Outline',
+    offerDesc: 'Explore the structure of your Four Pillars, Five Elements balance, monthly reflections, and printable notes—completely free.',
+    offerPrice: '100% Free <small>· No payment or sign-up</small>',
+    previewOpenText: 'Preview guide outline',
+    previewCloseText: 'Close guide outline',
+    printBtnText: 'Print your guide',
+    extraList: '01 — Four Pillars & Day Master breakdown<br>02 — Five Elements balance & supportive colors<br>03 — Twelve monthly reflections<br>04 — Personal space & preparation cues<br>05 — Printable intention notes',
+    extraNote: 'Free outline and printable view included directly on this page.',
+    footerTitle: 'BaZi Elements',
+    footerTagline: 'Ancient Wisdom. Modern Discovery.',
+    footerDisclaimer: 'Designed for cultural exploration, self-reflection, and everyday planning; traditional timing cues are not guarantees of outcomes.'
+  },
+  zh: {
+    pageTitle: '免费八字排盘与五行指南 | 八字五行',
+    brandTitle: '◉ 八字五行',
+    headerSub: '五行 · 天地人和',
+    heroEyebrow: '天时 · 地利 · 人和',
+    heroTitle: '免费八字排盘与五行指南',
+    heroDesc: '结合八字四柱、五行喜用、出行方位与当下心境，为你梳理顺势而行的节奏与准备。',
+    heroElements: [
+      { char:'木', name:'木', color:'#3a7d5c' },
+      { char:'火', name:'火', color:'#c85a32' },
+      { char:'土', name:'土', color:'#b88b4a' },
+      { char:'金', name:'金', color:'#7a8288' },
+      { char:'水', name:'水', color:'#2f6690' }
+    ],
+    heroNote: '完全免费 · 无需注册 · 浏览器本地实时推算',
+    sec1Eyebrow: '01 / 天时',
+    sec1Title: '出生信息与计划日期',
+    lblBd: '出生日期',
+    lblBt: '出生时间（可选，用于推算时柱）',
+    lblTz: '计划事项所在时区',
+    lblPd: '计划日期',
+    tzOptions: [
+      ['Local time', '本地时间'],
+      ['America/New_York', '美东时间 (America/New_York)'],
+      ['America/Los_Angeles', '美西时间 (America/Los_Angeles)'],
+      ['Europe/London', '伦敦时间 (Europe/London)'],
+      ['Asia/Shanghai', '北京时间 (Asia/Shanghai)'],
+      ['Australia/Sydney', '悉尼时间 (Australia/Sydney)']
+    ],
+    sec2Eyebrow: '02 / 地利',
+    sec2Title: '成长环境与行动方位',
+    lblCl: '出生地气候特征',
+    clOptions: [
+      ['balanced', '四季温和 / 气候适中'],
+      ['coastal',  '沿海湿润 / 水气充沛'],
+      ['warm',     '温暖向阳 / 日照充足'],
+      ['cool',     '偏寒凉 / 北方干燥']
+    ],
+    lblDi: '目的地 / 行动方位',
+    diOptions: [
+      ['east',   '东方'],
+      ['south',  '南方'],
+      ['west',   '西方'],
+      ['north',  '北方'],
+      ['remote', '线上 / 远程进行']
+    ],
+    sec3Eyebrow: '03 / 人和',
+    sec3Title: '你今天看重什么？',
+    lblGe: '性别气场',
+    geOptions: [
+      ['neutral',   '不透露 / 居中平衡'],
+      ['female',    '女'],
+      ['male',      '男'],
+      ['nonbinary', '非二元 / 灵活']
+    ],
+    lblAp: '偏好的行事方式',
+    apOptions: [
+      ['balanced', '稳健居中'],
+      ['active',   '主动推进'],
+      ['gentle',   '柔和顺应']
+    ],
+    lblGoal: '当前主要事项',
+    goalOptions: [
+      ['meeting',   '重要会议或沟通'],
+      ['interview', '求职面试'],
+      ['love',      '约会 / 感情交流'],
+      ['travel',    '出行 / 差旅'],
+      ['growth',    '个人成长与规划'],
+      ['business',  '商务谈判或合作']
+    ],
+    lblMi: '当下心态',
+    miOptions: [
+      ['anxious', '有些焦虑 / 容易想多'],
+      ['ready',   '笃定从容 / 状态在线'],
+      ['stuck',   '犹豫卡壳 / 缺乏方向'],
+      ['tired',   '疲惫低电量 / 精力偏紧']
+    ],
+    pillarNames: { year:'年柱', month:'月柱', day:'日柱 ★', hour:'时柱' },
+    missingHourTitle: '可选填时辰',
+    elNames: { Wood:'木', Fire:'火', Earth:'土', Metal:'金', Water:'水' },
+    dayMasterChip: (y, el) => `日主：<strong>${y}${el}</strong>`,
+    dmLabel: (stem) => `${stem.yZh}${stem.elZh}（${stem.cn}）`,
+    elStyles: {
+      Wood:  { title:'木 · 生发与条理', colors:'森绿 / 鼠尾草绿', swatches:['#3a7d5c','#9ab39f'], wardrobe:'建议穿着透气棉麻或浅绿、森绿色系衣物，帮助思绪舒展、保持清晰条理。' },
+      Fire:  { title:'火 · 温暖与感染力', colors:'赤陶 / 暖琥珀色', swatches:['#c85a32','#d5b67c'], wardrobe:'可搭配赤陶、暖橘或琥珀色点缀（如衬衫、围巾或腕表细节），提升亲和与活力。' },
+      Earth: { title:'土 · 沉稳与承载', colors:'沙色 / 暖赭石色', swatches:['#b88b4a','#dfd3be'], wardrobe:'适合沙色、燕麦色或暖赭石等质感稳重的穿搭，给人踏实可靠的印象。' },
+      Metal: { title:'金 · 清明与决断', colors:'象牙白 / 冷岩灰', swatches:['#ebe5d8','#7a8288'], wardrobe:'偏爱利落剪裁的象牙白或岩灰色系，有助于划清边界、抓准细节。' },
+      Water: { title:'水 · 灵动与通透', colors:'深海蓝 / 黛蓝灰', swatches:['#2f6690','#7f98ad'], wardrobe:'可选择深蓝或黛蓝等流动感强的服饰，在变化中保持从容与弹性。' }
+    },
+    dirInfo: {
+      east:   { el:'Wood',  label:'东方 · 木',   setting:'尽量朝向光线柔和、开阔的方向落座或前行，保持手边桌面清爽，利于新想法生发。' },
+      south:  { el:'Fire',  label:'南方 · 火',   setting:'选择明亮温和、背后无刺眼反光的环境，让表达更自然大方、有温度。' },
+      west:   { el:'Metal', label:'西方 · 金',   setting:'提前把要点、资料和清单整理有序，条理清晰能让你的发言更有分量。' },
+      north:  { el:'Water', label:'北方 · 水',   setting:'挑选安静不易被打扰的空间，先认真倾听与观察，再做关键表态。' },
+      remote: { el:'Earth', label:'居家 / 线上', setting:'选稳固座位面对自然前光，关闭无关窗口，开始前留两分钟安静调整呼吸。' }
+    },
+    moods: {
+      anxious: ['带着心意前行，而不是带着压力', '紧张往往说明你在乎这件事，把重心放回准备充分的事上，不必追求句句完美。', '我可以一步一步把事情理顺',     '开始前写下一句最想表达的核心观点，避免临场发散。'],
+      ready:   ['让自信与耐心同时在线',         '状态不错时更容易推进事情，留出空间听对方说完，你的观点会更有说服力。',   '我可以有底气，也可以保持好奇','回答关键问题前先停顿两秒再开口。'],
+      stuck:   ['清晰往往从迈出很小一步开始',   '不必把所有答案都想透才开始，一件低成本、可逆转的小动作就能打破僵局。',   '不必样样确定，现在就可以开始','挑一件今天就能完成的小事立刻动手。'],
+      tired:   ['允许自己保留恢复的空间',     '精力偏紧时放慢节奏是清醒的选择，把有限的体力留给真正重要的环节。',       '休息也是向前走的一部分',       '精简当天无关琐事，开场尽量直接简明。']
+    },
+    climate: {
+      balanced: '温和均衡的成长环境，让你对自然舒适的材质与节奏有不错的适应力。',
+      coastal:  '沿海湿润的成长环境，搭配清爽透气的衣料更容易让你感到自在。',
+      warm:     '日照充足、偏暖的成长环境，建议注意透气与留白，避免节奏过快。',
+      cool:     '偏寒凉的成长环境，出门前喝杯温水或加一件舒适外套，有助于更快暖身定神。'
+    },
+    goals: {
+      meeting:   '提前列好三个希望对方记住的核心要点。',
+      interview: '准备一个真实具体的经历，清晰说明你是如何解决问题的。',
+      love:      '准备一个真诚开放的问题，把重点放在交流与倾听上。',
+      travel:    '提前核对路线、天气与随身证件，留出缓冲时间。',
+      growth:    '选定一个具体小目标，专注做完而不贪多。',
+      business:  '确认关键数字、权责边界与下一步安排后再做承诺。'
+    },
+    relationText: {
+      resource: (planEl, dmEl) => `印星生助日（${planEl}生${dmEl}，宜借力与吸收）`,
+      wealth:   (planEl, dmEl) => `财星呼应日（${planEl}与${dmEl}联动，宜务实推进）`,
+      output:   (planEl, dmEl) => `食伤泄秀日（${planEl}助${dmEl}发挥，宜表达与呈现）`,
+      power:    (planEl, dmEl) => `官杀制衡日（${planEl}带来约束，宜稳扎稳打）`,
+      peer:     (planEl, dmEl) => `比劫同气日（${planEl}与${dmEl}同旺，宜合作与交流）`
+    },
+    genderCue: {
+      yangDirect: '阳气顺行、气场偏直接，主动迈出清晰的第一步往往更容易打开局面。',
+      yinObserve: '阴气顺行、气场偏内敛，先看清局势再适时发声，更容易掌握节奏。',
+      balanced:   '把踏实准备与灵活时机结合起来，气场会更加平稳。'
+    },
+    chosenDayFallback: '所选日期',
+    timingNoteFmt: (relText, styleTitle) => `${relText}；当前侧重「${styleTitle}」能量。`,
+    card1Eyebrow: '天时 · 时段参考',
+    card1Title: '建议黄金时段',
+    card2Eyebrow: '五行 · 个人风格',
+    card2Title: '着装与色彩提示',
+    card3Eyebrow: '地利 · 空间环境',
+    card3Title: '方位与场域建议',
+    card4Eyebrow: '人和 · 心态锚点',
+    card4Title: '内在定心句',
+    stepsEyebrow: '行 · 出发前仪式',
+    stepsTitle: '出发前的三个小步骤',
+    stepMiddle: '深呼吸一次，调整坐姿或站姿，让注意力回到当下。',
+    stepApproach: {
+      active:   '开场直接亮明意图与下一步计划，干脆利落。',
+      gentle:   '先认真听对方说完，再用温和清晰的语气回应。',
+      balanced: '守住核心立场，同时对合理变化保持开放。'
+    },
+    offerEyebrow: '2027 · 丁未羊年',
+    offerTitle: '免费个人指南大纲与打印',
+    offerDesc: '可免费展开查看四柱五行结构说明、年度节奏参考与可打印随身清单，无任何收费项目。',
+    offerPrice: '完全免费 <small>· 无需付费与注册</small>',
+    previewOpenText: '查看指南大纲',
+    previewCloseText: '收起指南大纲',
+    printBtnText: '打印当前指南',
+    extraList: '01 — 四柱八字与日主结构说明<br>02 — 五行强弱与适配色彩参考<br>03 — 十二个月份节奏提示<br>04 — 空间布置与出发前准备清单<br>05 — 可打印随身记录页',
+    extraNote: '免费大纲与页面打印功能已直接开放使用。',
+    footerTitle: '八字五行',
+    footerTagline: '传统智慧 · 当代觉察',
+    footerDisclaimer: '本页面用于传统文化探索、自我觉察与日常规划参考，传统择日与五行建议仅为文化参考，不构成结果保证。'
+  }
+};
+
+function populateSelect(id, options, prevVal) {
+  const el = $(id);
+  el.replaceChildren();
+  options.forEach(([val, text]) => {
+    const opt = document.createElement('option');
+    opt.value = val;
+    opt.textContent = text;
+    el.append(opt);
+  });
+  if (prevVal && options.some(([v]) => v === prevVal)) {
+    el.value = prevVal;
+  }
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  $('btn-en').classList.toggle('active', lang === 'en');
+  $('btn-zh').classList.toggle('active', lang === 'zh');
+
+  const t = I18N[lang];
+  document.title = t.pageTitle;
+  $('brandTitle').textContent = t.brandTitle;
+  $('headerSub').textContent = t.headerSub;
+  $('heroEyebrow').textContent = t.heroEyebrow;
+  $('heroTitle').textContent = t.heroTitle;
+  $('heroDesc').textContent = t.heroDesc;
+  $('heroNote').textContent = t.heroNote;
+
+  $('heroElements').replaceChildren();
+  t.heroElements.forEach(item => {
+    const span = document.createElement('span');
+    const b = document.createElement('b');
+    b.style.background = item.color;
+    b.textContent = item.char;
+    span.append(b, item.name);
+    $('heroElements').append(span);
+  });
+
+  $('sec1Eyebrow').textContent = t.sec1Eyebrow;
+  $('sec1Title').textContent = t.sec1Title;
+  $('lblBd').textContent = t.lblBd;
+  $('lblBt').textContent = t.lblBt;
+  $('lblTz').textContent = t.lblTz;
+  $('lblPd').textContent = t.lblPd;
+
+  $('sec2Eyebrow').textContent = t.sec2Eyebrow;
+  $('sec2Title').textContent = t.sec2Title;
+  $('lblCl').textContent = t.lblCl;
+  $('lblDi').textContent = t.lblDi;
+
+  $('sec3Eyebrow').textContent = t.sec3Eyebrow;
+  $('sec3Title').textContent = t.sec3Title;
+  $('lblGe').textContent = t.lblGe;
+  $('lblAp').textContent = t.lblAp;
+  $('lblGoal').textContent = t.lblGoal;
+  $('lblMi').textContent = t.lblMi;
+
+  populateSelect('tz', t.tzOptions, $('tz').value);
+  populateSelect('cl', t.clOptions, $('cl').value);
+  populateSelect('di', t.diOptions, $('di').value);
+  populateSelect('ge', t.geOptions, $('ge').value);
+  populateSelect('ap', t.apOptions, $('ap').value);
+  populateSelect('goal', t.goalOptions, $('goal').value);
+  populateSelect('mi', t.miOptions, $('mi').value);
+
+  $('card1Eyebrow').textContent = t.card1Eyebrow;
+  $('card1Title').textContent = t.card1Title;
+  $('card2Eyebrow').textContent = t.card2Eyebrow;
+  $('card2Title').textContent = t.card2Title;
+  $('card3Eyebrow').textContent = t.card3Eyebrow;
+  $('card3Title').textContent = t.card3Title;
+  $('card4Eyebrow').textContent = t.card4Eyebrow;
+  $('card4Title').textContent = t.card4Title;
+  $('stepsEyebrow').textContent = t.stepsEyebrow;
+  $('stepsTitle').textContent = t.stepsTitle;
+
+  $('offerEyebrow').textContent = t.offerEyebrow;
+  $('offerTitle').textContent = t.offerTitle;
+  $('offerDesc').textContent = t.offerDesc;
+  $('offerPrice').innerHTML = t.offerPrice;
+  $('preview').textContent = previewOpen ? t.previewCloseText : t.previewOpenText;
+  $('printBtn').textContent = t.printBtnText;
+  $('extraList').innerHTML = t.extraList;
+  $('extraNote').textContent = t.extraNote;
+
+  $('footerTitle').textContent = t.footerTitle;
+  $('footerTagline').textContent = t.footerTagline;
+  $('footerDisclaimer').textContent = t.footerDisclaimer;
+
+  update();
+}
+
+function parseDateLocal(str) {
+  if (!str) return null;
+  const p = str.split('-').map(Number);
+  return new Date(p[0], p[1] - 1, p[2]);
+}
+
+function formatDateLocal(d) {
+  return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
 }
 
 function dayStemIndex(dateObj) {
