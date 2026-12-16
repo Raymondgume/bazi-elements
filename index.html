@@ -18,6 +18,16 @@
   <meta property="og:title" content="Free BaZi Calculator &amp; Five Elements Guide">
   <meta property="og:description" content="Discover your Four Pillars, Day Master, Five Elements, symbolic colors, and personal harmony guide.">
   <meta property="og:url" content="https://bazi-elements.pages.dev/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "BaZi Elements",
+    "url": "https://bazi-elements.pages.dev/",
+    "description": "Free BaZi Calculator and Five Elements Guide for cultural exploration and personal reflection.",
+    "inLanguage": ["en", "zh-CN"]
+  }
+  </script>
   <style>
   :root{
     --bg:#faf7f2;
@@ -31,6 +41,7 @@
     --border:#e2dbd0;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
     margin:0;
     background:var(--bg);
@@ -38,7 +49,7 @@
     font-family:Georgia,"Times New Roman",serif;
     line-height:1.6;
   }
-  header,main,footer{max-width:1050px;margin:auto;padding:24px}
+  header,nav,main,footer{max-width:1050px;margin:auto;padding:24px}
   header{
     display:flex;
     justify-content:space-between;
@@ -50,6 +61,25 @@
     font-size:24px;
   }
   .header-left{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .top-nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    justify-content:center;
+    padding:12px 24px;
+    border-bottom:1px solid var(--border);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Arial,sans-serif;
+    font-size:14px;
+  }
+  .top-nav a{
+    color:var(--jade);
+    text-decoration:none;
+    font-weight:600;
+  }
+  .top-nav a:hover{
+    color:var(--gold);
+    text-decoration:underline;
+  }
   .lang-switch{display:inline-flex;border:1px solid var(--border);border-radius:999px;background:var(--surface);padding:3px;gap:2px}
   .lang-btn{
     background:transparent;
@@ -123,6 +153,18 @@
     background:linear-gradient(135deg,var(--jade-soft),var(--surface-soft));
     border-color:#c8d8d0;
   }
+  .learn-article{
+    padding:12px 0;
+    border-top:1px solid var(--border);
+  }
+  .learn-article:first-of-type{
+    border-top:0;
+    padding-top:4px;
+  }
+  .learn-article h3{
+    color:var(--jade);
+    font-size:20px;
+  }
   button{
     background:var(--jade);
     color:#fff;
@@ -140,12 +182,13 @@
   .elements span{font:12px Arial;text-align:center;color:var(--muted)}
   .elements b{display:grid;place-items:center;border-radius:50%;width:42px;height:42px;margin:0 auto 6px;font:21px Georgia;color:#fff}
   #anchor{font:italic 21px Georgia,serif;color:var(--jade);margin:8px 0}
-  ol{padding-left:20px;margin:8px 0}
+  ol,ul{padding-left:20px;margin:8px 0}
   li{margin-bottom:6px;color:var(--ink)}
   #extra{margin-top:14px;padding-top:12px;border-top:1px solid rgba(30,70,58,0.15)}
 
   @media screen and (max-width:600px){
     header,main,footer{padding:14px}
+    .top-nav{padding:10px 14px;gap:12px;font-size:13px}
     .fields,.results{grid-template-columns:1fr}
     .pillars-row{grid-template-columns:repeat(2,minmax(0,1fr))}
     input,select{
@@ -159,7 +202,7 @@
 
   @media print{
     body,.panel{background:#fff;color:#000;box-shadow:none}
-    button,.lang-switch{display:none}
+    button,.lang-switch,.top-nav{display:none}
   }
   </style>
 </head>
@@ -174,6 +217,13 @@
     <button type="button" class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
   </div>
 </header>
+
+<nav class="top-nav" aria-label="Main navigation">
+  <a href="#calculator" id="navCalc">Free BaZi Calculator</a>
+  <a href="#what-is-bazi" id="navBazi">Learn BaZi</a>
+  <a href="#five-elements" id="navElements">Five Elements</a>
+  <a href="#fire-goat-2027" id="navGoat">2027 Horoscope</a>
+</nav>
 
 <main>
   <section class="hero">
@@ -200,7 +250,7 @@
     <small id="heroNote"></small>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="calculator">
     <div class="eyebrow" id="sec1Eyebrow"></div>
     <h2 id="sec1Title"></h2>
     <div class="fields">
@@ -288,6 +338,29 @@
       <small id="extraNote"></small>
     </div>
   </section>
+
+  <section class="panel" id="learn">
+    <div class="eyebrow" id="learnEyebrow"></div>
+    <h2 id="learnTitle"></h2>
+
+    <article class="learn-article" id="what-is-bazi">
+      <h3 id="art1Title"></h3>
+      <p id="art1Desc"></p>
+    </article>
+
+    <article class="learn-article" id="five-elements">
+      <h3 id="art2Title"></h3>
+      <p id="art2Desc"></p>
+      <ul id="art2List"></ul>
+    </article>
+
+    <article class="learn-article" id="fire-goat-2027">
+      <h3 id="art3Title"></h3>
+      <p id="art3Desc"></p>
+    </article>
+
+    <small id="learnNote"></small>
+  </section>
 </main>
 
 <footer>
@@ -343,6 +416,10 @@ const I18N = {
     pageTitle: 'Free BaZi Calculator & Five Elements Guide | BaZi Elements',
     brandTitle: '◉ BaZi Elements',
     headerSub: 'FIVE ELEMENTS · WU XING',
+    navCalc: 'Free BaZi Calculator',
+    navBazi: 'Learn BaZi',
+    navElements: 'Five Elements',
+    navGoat: '2027 Horoscope',
     heroEyebrow: 'Heaven · Earth · Human Harmony',
     heroTitle: 'Free BaZi Calculator & Five Elements Guide',
     heroDesc: 'Find your moment of harmony with grounded BaZi timing, elemental color cues, and calm preparation.',
@@ -494,6 +571,22 @@ const I18N = {
     printBtnText: 'Print your guide',
     extraList: '01 — Four Pillars & Day Master breakdown<br>02 — Five Elements balance & supportive colors<br>03 — Twelve monthly reflections<br>04 — Personal space & preparation cues<br>05 — Printable intention notes',
     extraNote: 'Free outline and printable view included directly on this page.',
+    learnEyebrow: 'Knowledge · Cultural Guide',
+    learnTitle: 'Discover the Wisdom of BaZi',
+    art1Title: 'What Is BaZi?',
+    art1Desc: 'BaZi, also known as the Four Pillars of Destiny, is a traditional Chinese astrology system based on the year, month, day and hour of birth. Each pillar contains a Heavenly Stem and an Earthly Branch, forming eight characters. The Day Master represents the Heavenly Stem of the birth day.',
+    art2Title: 'Understanding the Five Elements',
+    art2Desc: 'The Five Elements, known as Wu Xing, are Wood, Fire, Earth, Metal and Water. In traditional Chinese philosophy, they represent interacting patterns of change and balance.',
+    art2List: [
+      'Wood: Growth, green, East.',
+      'Fire: Expression, red, South.',
+      'Earth: Stability, yellow, Center.',
+      'Metal: Clarity, white, West.',
+      'Water: Adaptability, blue and black, North.'
+    ],
+    art3Title: '2027 Year of the Fire Goat',
+    art3Desc: 'In Chinese zodiac tradition, the Fire Goat is associated with creativity, compassion and cooperation. Explore these symbolic themes through reflection and thoughtful everyday planning.',
+    learnNote: 'BaZi Elements is free and intended for cultural education, entertainment and personal reflection.',
     footerTitle: 'BaZi Elements',
     footerTagline: 'Ancient Wisdom. Modern Discovery.',
     footerDisclaimer: 'Designed for cultural exploration, self-reflection, and everyday planning; traditional timing cues are not guarantees of outcomes.'
@@ -502,6 +595,10 @@ const I18N = {
     pageTitle: '免费八字排盘与五行指南 | 八字五行',
     brandTitle: '◉ 八字五行',
     headerSub: '五行 · 天地人和',
+    navCalc: '免费八字排盘',
+    navBazi: '认识八字',
+    navElements: '五行详解',
+    navGoat: '2027 丁未年',
     heroEyebrow: '天时 · 地利 · 人和',
     heroTitle: '免费八字排盘与五行指南',
     heroDesc: '结合八字四柱、五行喜用、出行方位与当下心境，为你梳理顺势而行的节奏与准备。',
@@ -653,6 +750,22 @@ const I18N = {
     printBtnText: '打印当前指南',
     extraList: '01 — 四柱八字与日主结构说明<br>02 — 五行强弱与适配色彩参考<br>03 — 十二个月份节奏提示<br>04 — 空间布置与出发前准备清单<br>05 — 可打印随身记录页',
     extraNote: '免费大纲与页面打印功能已直接开放使用。',
+    learnEyebrow: '知识 · 文化背景',
+    learnTitle: '了解八字与五行智慧',
+    art1Title: '什么是八字四柱？',
+    art1Desc: '八字（又称四柱）源于中国传统历法，依据出生年、月、日、时分别配以天干与地支，共成八个字。其中出生日的天干称为「日主」，是观察个人特质与五行生克互动的核心。',
+    art2Title: '认识五行（木、火、土、金、水）',
+    art2Desc: '五行是中国传统哲学中描述自然节律与动态平衡的五种基本意象，各自对应不同的方位、色彩与处事节奏：',
+    art2List: [
+      '木：生发与条理，对应绿色、东方。',
+      '火：表达与热情，对应红色、南方。',
+      '土：稳重与承载，对应黄色、中央。',
+      '金：清明与决断，对应白色、西方。',
+      '水：灵动与适应，对应蓝黑色、北方。'
+    ],
+    art3Title: '2027 丁未火羊年',
+    art3Desc: '在传统干支纪年与生肖文化中，丁未羊年常与创造力、温和协作及细致耕耘相联系，适合结合日常反思与稳健规划从容前行。',
+    learnNote: '八字五行完全免费，旨在提供传统文化探索、自我觉察与日常规划参考。',
     footerTitle: '八字五行',
     footerTagline: '传统智慧 · 当代觉察',
     footerDisclaimer: '本页面用于传统文化探索、自我觉察与日常规划参考，传统择日与五行建议仅为文化参考，不构成结果保证。'
@@ -683,6 +796,11 @@ function setLang(lang) {
   document.title = t.pageTitle;
   $('brandTitle').textContent = t.brandTitle;
   $('headerSub').textContent = t.headerSub;
+  $('navCalc').textContent = t.navCalc;
+  $('navBazi').textContent = t.navBazi;
+  $('navElements').textContent = t.navElements;
+  $('navGoat').textContent = t.navGoat;
+
   $('heroEyebrow').textContent = t.heroEyebrow;
   $('heroTitle').textContent = t.heroTitle;
   $('heroDesc').textContent = t.heroDesc;
@@ -744,6 +862,22 @@ function setLang(lang) {
   $('printBtn').textContent = t.printBtnText;
   $('extraList').innerHTML = t.extraList;
   $('extraNote').textContent = t.extraNote;
+
+  $('learnEyebrow').textContent = t.learnEyebrow;
+  $('learnTitle').textContent = t.learnTitle;
+  $('art1Title').textContent = t.art1Title;
+  $('art1Desc').textContent = t.art1Desc;
+  $('art2Title').textContent = t.art2Title;
+  $('art2Desc').textContent = t.art2Desc;
+  $('art2List').replaceChildren();
+  t.art2List.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    $('art2List').append(li);
+  });
+  $('art3Title').textContent = t.art3Title;
+  $('art3Desc').textContent = t.art3Desc;
+  $('learnNote').textContent = t.learnNote;
 
   $('footerTitle').textContent = t.footerTitle;
   $('footerTagline').textContent = t.footerTagline;
