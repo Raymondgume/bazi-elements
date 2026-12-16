@@ -1,18 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-<url>
-
-<loc>https://bazi-elements.pages.dev/</loc>
-
-</url>
-
-<url>
-
-<loc>https://bazi-elements.pages.dev/five-elements</loc>
-
-</url>
-
+  <url>
+    <loc>https://bazi-elements.pages.dev/</loc>
+  </url>
+  <url>
+    <loc>https://bazi-elements.pages.dev/five-elements</loc>
+  </url>
+  <url>
+    <loc>https://bazi-elements.pages.dev/horoscope-2027</loc>
+  </url>
 </urlset>
-
