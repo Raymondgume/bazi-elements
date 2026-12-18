@@ -85,12 +85,22 @@
   @media(max-width:600px){header,main,footer{padding:14px}.nav{gap:10px 14px;padding:10px 14px;font-size:13px}.fields,.results,.links{grid-template-columns:1fr}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,.daily{padding:16px}input,select{font-size:16px}.primary{width:100%}.hero{padding:14px 0 24px}}
   @media print{body,.panel{background:#fff;box-shadow:none}header,.nav,.hero,#calculator,#earth,#human,#resultHelp,.offer,#learn,button{display:none!important}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{break-inside:avoid}}
   /* Five Elements bedtime meditation */
-  .meditation .med-listen{background:transparent;color:#efd9a9;border:1px solid #76928b;border-radius:999px;padding:7px 14px;font-size:13px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0}
-  .meditation .med-listen:hover{background:#365451}
-  .meditation .med-listen[hidden]{display:none}
-  .meditation .med-listen-small{border-radius:8px;padding:5px 8px;font-size:12px;min-height:36px;margin-top:4px}
-  .med-pron-status{min-height:18px;margin:0;font-size:12px;line-height:1.5;color:#d6c59c}
+  .sound-lesson{scroll-margin-top:20px}
+  .sound-lesson details summary{cursor:pointer;color:var(--jade);font:600 16px/1.5 system-ui,sans-serif}
+  .sound-lesson details[open] summary{margin-bottom:10px}
+  .sound-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
+  .sound-item{min-width:0;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+  .sound-item .sound-dot{display:block;width:24px;height:24px;border-radius:50%;border:1px solid #b5b8b1;background:var(--sound-color);margin:0 auto 8px}
+  .sound-item strong{display:block;font-size:20px;font-weight:normal;color:var(--jade);line-height:1.3}
+  .sound-item .sound-cn{display:block;font-size:17px;margin:5px 0;color:var(--jade)}
+  .sound-item small{display:block;margin-bottom:9px}
+  .sound-item .med-listen{width:100%;min-height:44px;padding:8px 9px;background:white;border-color:var(--jade);color:var(--jade);font-size:13px}
+  .sound-item .med-listen:hover:not(:disabled){background:var(--jade-soft)}
+  .med-pron-status{font-size:13px;line-height:1.5;color:var(--muted)}
   .med-pron-status:empty{display:none}
+  .sound-lesson .lesson-note{font-size:12px}
+  @media(max-width:680px){.sound-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sound-item:last-child{grid-column:1/-1}}
+  @media print{.sound-lesson{display:none!important}}
 
   .meditation{scroll-margin-top:20px;background:#132727;border:1px solid #294342;border-radius:20px;padding:clamp(20px,4vw,36px);color:#f3eee3;margin:0 0 18px}
   .meditation h2,.meditation h3{color:#f3eee3}
@@ -304,11 +314,48 @@
     <a href="/horoscope-2027">Explore the 2027 horoscope guide</a>
   </div>
 </section>
+<section class="panel sound-lesson" id="sound-lesson" aria-labelledby="soundLessonTitle">
+  <h2 id="soundLessonTitle">Learn the Five Sounds</h2>
+  <p>Learn the five sound cues before beginning your meditation. Once familiar with them, repeat them silently in your mind. If you already know the sounds, <a href="#sleep-meditation">skip to the meditation</a>.</p>
+  <details open>
+    <summary>Pronunciation practice (optional)</summary>
+    <div class="sound-grid">
+      <div class="sound-item">
+        <span class="sound-dot" style="--sound-color:#e7e5df" aria-hidden="true"></span>
+        <strong>Wu-ma</strong><span class="sound-cn" lang="zh-CN">呜嘛</span><small>Metal</small>
+        <button type="button" class="med-listen" data-med-pronounce="0" aria-label="Listen to the Mandarin example for Wu-ma">Listen</button>
+      </div>
+      <div class="sound-item">
+        <span class="sound-dot" style="--sound-color:#101820" aria-hidden="true"></span>
+        <strong>Mi-ya</strong><span class="sound-cn" lang="zh-CN">咪呀</span><small>Water</small>
+        <button type="button" class="med-listen" data-med-pronounce="1" aria-label="Listen to the Mandarin example for Mi-ya">Listen</button>
+      </div>
+      <div class="sound-item">
+        <span class="sound-dot" style="--sound-color:#6494b6" aria-hidden="true"></span>
+        <strong>Xi-mi</strong><span class="sound-cn" lang="zh-CN">嘻咪</span><small>Wood</small>
+        <button type="button" class="med-listen" data-med-pronounce="2" aria-label="Listen to the Mandarin example for Xi-mi">Listen</button>
+      </div>
+      <div class="sound-item">
+        <span class="sound-dot" style="--sound-color:#b34e43" aria-hidden="true"></span>
+        <strong>En</strong><span class="sound-cn" lang="zh-CN">嗯</span><small>Fire</small>
+        <button type="button" class="med-listen" data-med-pronounce="3" aria-label="Listen to the Mandarin example for En">Listen</button>
+      </div>
+      <div class="sound-item">
+        <span class="sound-dot" style="--sound-color:#d1ac58" aria-hidden="true"></span>
+        <strong>Ma-ha-ha</strong><span class="sound-cn" lang="zh-CN">嘛哈哈</span><small>Earth</small>
+        <button type="button" class="med-listen" data-med-pronounce="4" aria-label="Listen to the Mandarin example for Ma-ha-ha">Listen</button>
+      </div>
+    </div>
+    <p class="med-pron-status" id="medPronunciationStatus" role="status"></p>
+    <p class="lesson-note">These optional examples use your device's Mandarin text-to-speech voice and are approximate pronunciation guides. Audio availability varies by device. The examples are for learning only; they do not play during meditation.</p>
+  </details>
+  <noscript><p>The written sound cues are available even without audio.</p></noscript>
+</section>
 <section class="meditation" id="sleep-meditation" aria-labelledby="medTitle">
   <div class="med-heading">
     <div class="eyebrow">Five Elements · Evening Ritual</div>
     <h2 id="medTitle">Five Elements Bedtime Meditation</h2>
-    <p class="med-intro">A gentle, free wind-down practice inspired by Chinese Five Elements philosophy. Settle into a comfortable position, breathe naturally, and imagine one symbolic color at a time. No account, no downloads and no pressure to fall asleep.</p>
+    <p class="med-intro">A gentle, free wind-down practice inspired by Chinese Five Elements philosophy. Settle into a comfortable position, breathe naturally, and imagine one symbolic color at a time. Repeat the sounds silently, without any need to listen or speak. <a href="#sound-lesson">Need to learn the five sounds first?</a></p>
   </div>
   <div class="med-player">
     <div class="med-visual">
@@ -319,8 +366,6 @@
       <h3 id="medElement" aria-live="polite">Metal · White</h3>
       <p class="med-focus" id="medFocus">Imagine a gentle white light in the areas associated with the lungs and large intestine.</p>
       <p class="med-syllable" id="medSyllable">Wu-ma <span lang="zh">呜嘛</span></p>
-      <button type="button" class="med-listen" id="medHear" aria-label="Listen to the Mandarin example for Wu-ma">Hear Wu-ma</button>
-      <p class="med-pron-status" id="medPronunciationStatus" role="status"></p>
       <div class="med-dots" id="medDots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       <progress id="medProgress" class="med-progress" max="25" value="0" aria-label="Meditation session progress"></progress>
       <p id="medMessage" class="med-help" role="status">Let the breathing itself stay easy and natural.</p>
@@ -371,19 +416,19 @@
       <li>Lie down or sit comfortably. Let your arms and shoulders rest. Keep your breathing soft and natural.</li>
       <li>For each element, imagine its color and silently repeat the sound cue across one comfortable inhale and exhale. Repeat for five breaths, then move to the next element.</li>
       <li>Complete the sequence in order: Metal, Water, Wood, Fire and Earth. One round is 25 breaths.</li>
-      <li>If your attention wanders, gently return to the color or sound. There is no need to suppress thoughts, finish every round or force sleep. Let go when you feel ready to rest.</li>
+      <li>If your attention wanders, gently return to the color or sound. There is no need to suppress thoughts, finish every round or force sleep. Let go when you feel ready to rest. Once you know the sequence, you can put your device aside, close your eyes and practice without the interactive guide.</li>
     </ol>
     <table class="med-table">
       <thead><tr><th>Element</th><th>Symbolic focus</th><th>Color</th><th>Sound cue</th></tr></thead>
       <tbody>
-        <tr><td>Metal</td><td>Lungs &amp; large intestine</td><td>White</td><td>Wu-ma<br><button type="button" class="med-listen med-listen-small" data-med-pronounce="0" aria-label="Listen to the Mandarin example for Wu-ma">Listen</button></td></tr>
-        <tr><td>Water</td><td>Kidneys &amp; bladder</td><td>Black</td><td>Mi-ya<br><button type="button" class="med-listen med-listen-small" data-med-pronounce="1" aria-label="Listen to the Mandarin example for Mi-ya">Listen</button></td></tr>
-        <tr><td>Wood</td><td>Liver &amp; gallbladder</td><td>Blue</td><td>Xi-mi<br><button type="button" class="med-listen med-listen-small" data-med-pronounce="2" aria-label="Listen to the Mandarin example for Xi-mi">Listen</button></td></tr>
-        <tr><td>Fire</td><td>Heart &amp; small intestine</td><td>Red</td><td>En<br><button type="button" class="med-listen med-listen-small" data-med-pronounce="3" aria-label="Listen to the Mandarin example for En">Listen</button></td></tr>
-        <tr><td>Earth</td><td>Spleen &amp; stomach</td><td>Yellow</td><td>Ma-ha-ha<br><button type="button" class="med-listen med-listen-small" data-med-pronounce="4" aria-label="Listen to the Mandarin example for Ma-ha-ha">Listen</button></td></tr>
+        <tr><td>Metal</td><td>Lungs &amp; large intestine</td><td>White</td><td>Wu-ma</td></tr>
+        <tr><td>Water</td><td>Kidneys &amp; bladder</td><td>Black</td><td>Mi-ya</td></tr>
+        <tr><td>Wood</td><td>Liver &amp; gallbladder</td><td>Blue</td><td>Xi-mi</td></tr>
+        <tr><td>Fire</td><td>Heart &amp; small intestine</td><td>Red</td><td>En</td></tr>
+        <tr><td>Earth</td><td>Spleen &amp; stomach</td><td>Yellow</td><td>Ma-ha-ha</td></tr>
       </tbody>
     </table>
-    <p class="med-help">Listen buttons offer approximate Mandarin examples using your device’s text-to-speech voice. Playback is optional and may vary by browser. The organ associations and color sounds are symbolic features of this particular cultural practice. Blue for Wood reflects this sequence; other Wu Xing guides often use green.</p>
+    <p class="med-help">The organ associations, colors and sounds are symbolic features of this particular cultural practice. Blue for Wood reflects this sequence; other Wu Xing guides often use green.</p>
   </details>
   <p class="med-definition">This is a cultural relaxation exercise, not a treatment for insomnia or a way to change organ function. Research on relaxation alone for chronic insomnia is limited. If sleep difficulties persist or affect daily life, talk to a qualified clinician. Learn more from <a href="https://www.nccih.nih.gov/health/sleep-disorders-and-complementary-health-approaches" rel="noopener noreferrer" target="_blank">NIH NCCIH: sleep disorders and complementary approaches</a>.</p>
 </section>
@@ -924,7 +969,7 @@ initialize();
     clearTimer();
     step++;
     if(step>=total){
-      state='complete';remaining=interval;render();
+      state='complete';remaining=interval;pronStatus.textContent='';render();
       notify('Round complete. Put the device aside if you wish, and rest without pressure.');
       return;
     }
@@ -946,27 +991,21 @@ initialize();
     schedule();
     if(sound.checked)enableAudio().then(()=>{if(state==='running'&&step===0)tone(phases[0]);});
   }
-  // On-demand Mandarin sound examples. Never starts automatically.
-  const hear=byId('medHear');
+  // Separate, optional pronunciation lesson: no spoken prompts during meditation.
   const allDemos=[...document.querySelectorAll('[data-med-pronounce]')];
   const pronStatus=byId('medPronunciationStatus');
   let currentSpeech=null;
   let speechGeneration=0;
-  function demoButtonLabel(button){
-    if(button===hear){
-      const index=Math.min(4,Math.floor(Math.min(step,total-1)/5)%5);
-      return 'Hear '+phases[index].cue;
-    }
-    return 'Listen';
-  }
   function refreshDemoLabels(){
-    hear.hidden=state==='complete';
-    [hear,...allDemos].forEach(button=>{
-      const index=button===hear?Math.floor(Math.min(step,total-1)/5)%5:Number(button.dataset.medPronounce);
+    const inSession=state==='running'||state==='paused';
+    allDemos.forEach(button=>{
+      const index=Number(button.dataset.medPronounce);
       const playing=currentSpeech&&currentSpeech.button===button;
-      button.textContent=playing?'Stop sound':demoButtonLabel(button);
+      button.disabled=inSession;
+      button.textContent=playing?'Stop sound':'Listen';
       button.setAttribute('aria-label',playing?'Stop Mandarin pronunciation example':'Listen to the Mandarin example for '+phases[index].cue);
     });
+    if(inSession)pronStatus.textContent='Pronunciation practice is available before or after the meditation. No spoken cues play during the guide.';
   }
   function stopPronunciation(message=''){
     speechGeneration++;
@@ -979,9 +1018,9 @@ initialize();
     pronStatus.textContent=message;
   }
   function speakCue(index,button){
+    if(state==='running'||state==='paused')return;
     if(currentSpeech&&currentSpeech.button===button){stopPronunciation('Example stopped.');return;}
     stopPronunciation();
-    if(state==='running')pause('Paused for the pronunciation example. Resume when ready.');
     if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
       pronStatus.textContent='Audio examples are not supported by this browser. The written sound cues remain available.';
       return;
@@ -1020,7 +1059,6 @@ initialize();
       pronStatus.textContent='The browser could not play this example.';
     }
   }
-  hear.addEventListener('click',()=>speakCue(Math.floor(Math.min(step,total-1)/5)%5,hear));
   allDemos.forEach(button=>button.addEventListener('click',()=>speakCue(Number(button.dataset.medPronounce),button)));
   start.addEventListener('click',()=>{
     stopPronunciation();
