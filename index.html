@@ -595,146 +595,50 @@ const approaches = {
 
 const options = {
   "tz": [
-    [
-      "Local time",
-      "Local time"
-    ],
-    [
-      "America/New_York",
-      "America/New_York"
-    ],
-    [
-      "America/Los_Angeles",
-      "America/Los_Angeles"
-    ],
-    [
-      "Europe/London",
-      "Europe/London"
-    ],
-    [
-      "Asia/Shanghai",
-      "Asia/Shanghai"
-    ],
-    [
-      "Australia/Sydney",
-      "Australia/Sydney"
-    ]
+    ["Local time","Local time"],
+    ["America/New_York","America/New_York"],
+    ["America/Los_Angeles","America/Los_Angeles"],
+    ["Europe/London","Europe/London"],
+    ["Asia/Shanghai","Asia/Shanghai"],
+    ["Australia/Sydney","Australia/Sydney"]
   ],
   "cl": [
-    [
-      "balanced",
-      "Balanced / Temperate"
-    ],
-    [
-      "coastal",
-      "Coastal / Humid"
-    ],
-    [
-      "warm",
-      "Warm / Sunny"
-    ],
-    [
-      "cool",
-      "Cool / Northern"
-    ]
+    ["balanced","Balanced / Temperate"],
+    ["coastal","Coastal / Humid"],
+    ["warm","Warm / Sunny"],
+    ["cool","Cool / Northern"]
   ],
   "di": [
-    [
-      "east",
-      "East"
-    ],
-    [
-      "south",
-      "South"
-    ],
-    [
-      "west",
-      "West"
-    ],
-    [
-      "north",
-      "North"
-    ],
-    [
-      "remote",
-      "Online / Remote"
-    ]
+    ["east","East"],
+    ["south","South"],
+    ["west","West"],
+    ["north","North"],
+    ["remote","Online / Remote"]
   ],
   "ge": [
-    [
-      "neutral",
-      "Prefer not to say"
-    ],
-    [
-      "female",
-      "Female"
-    ],
-    [
-      "male",
-      "Male"
-    ],
-    [
-      "nonbinary",
-      "Non-binary"
-    ]
+    ["neutral","Prefer not to say"],
+    ["female","Female"],
+    ["male","Male"],
+    ["nonbinary","Non-binary"]
   ],
   "ap": [
-    [
-      "balanced",
-      "Balanced"
-    ],
-    [
-      "active",
-      "Direct & proactive"
-    ],
-    [
-      "gentle",
-      "Gentle & receptive"
-    ]
+    ["balanced","Balanced"],
+    ["active","Direct & proactive"],
+    ["gentle","Gentle & receptive"]
   ],
   "goal": [
-    [
-      "meeting",
-      "Important meeting"
-    ],
-    [
-      "interview",
-      "Job interview"
-    ],
-    [
-      "love",
-      "Date / Relationship"
-    ],
-    [
-      "travel",
-      "Travel"
-    ],
-    [
-      "growth",
-      "Personal growth"
-    ],
-    [
-      "business",
-      "Business discussion"
-    ]
+    ["meeting","Important meeting"],
+    ["interview","Job interview"],
+    ["love","Date / Relationship"],
+    ["travel","Travel"],
+    ["growth","Personal growth"],
+    ["business","Business discussion"]
   ],
   "mi": [
-    [
-      "anxious",
-      "Anxious / Overthinking"
-    ],
-    [
-      "ready",
-      "Confident / Ready"
-    ],
-    [
-      "stuck",
-      "Hesitant / Stuck"
-    ],
-    [
-      "tired",
-      "Exhausted"
-    ]
+    ["anxious","Anxious / Overthinking"],
+    ["ready","Confident / Ready"],
+    ["stuck","Hesitant / Stuck"],
+    ["tired","Exhausted"]
   ]
 };
 
@@ -1060,6 +964,9 @@ initialize();
     }
   }
   allDemos.forEach(button=>button.addEventListener('click',()=>speakCue(Number(button.dataset.medPronounce),button)));
+  if(window.speechSynthesis&&typeof window.speechSynthesis.addEventListener==='function'){
+    window.speechSynthesis.addEventListener('voiceschanged',refreshDemoLabels);
+  }
   start.addEventListener('click',()=>{
     stopPronunciation();
     if(state==='running'){pause();return;}
