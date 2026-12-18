@@ -33,7 +33,7 @@
   *{box-sizing:border-box}html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,"Times New Roman",serif}
   header,nav,main,footer{max-width:1050px;margin:auto;padding:24px}
-  header{display:flex;justify-content:center;align-items:center;text-align:center;border-bottom:1px solid var(--border)}
+  header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--border)}
   .brand{color:var(--jade);font-size:25px;text-decoration:none}
   .brand small{display:block;letter-spacing:1px}
   .nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 20px;border-bottom:1px solid var(--border);padding:12px 20px;font:600 14px/1.5 Arial,sans-serif}
@@ -116,7 +116,13 @@
   <div class="eyebrow">Heaven · Earth · Human Harmony</div>
   <h1>Free BaZi Calculator &amp; Five Elements Guide</h1>
   <p>Discover your Four Pillars, Day Master, Five Elements, personal colors and grounded everyday rituals.</p>
-  <div class="elements" id="heroElements"></div>
+  <div class="elements" aria-label="The Five Elements">
+    <div><b style="background:#3a7d5c" lang="zh">木</b>Wood</div>
+    <div><b style="background:#c85a32" lang="zh">火</b>Fire</div>
+    <div><b style="background:#b88b4a" lang="zh">土</b>Earth</div>
+    <div><b style="background:#7a8288" lang="zh">金</b>Metal</div>
+    <div><b style="background:#2f6690" lang="zh">水</b>Water</div>
+  </div>
   <a class="primary" href="#calculator">Calculate My BaZi — Free</a>
   <p><small>100% Free · No sign-up required · Calculations run in your browser</small></p>
   <div class="daily">
@@ -253,64 +259,275 @@
 const $ = id => document.getElementById(id);
 const elements = ['Wood','Fire','Earth','Metal','Water'];
 const colors = ['#3a7d5c','#c85a32','#b88b4a','#7a8288','#2f6690'];
-const stemPolarity = ['Yang','Yin','Yang','Yin','Yang','Yin','Yang','Yin','Yang','Yin'];
+const stems = ['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'];
 const stemZh = '甲乙丙丁戊己庚辛壬癸';
+const branches = ['Zi','Chou','Yin','Mao','Chen','Si','Wu','Wei','Shen','You','Xu','Hai'];
 const branchZh = '子丑寅卯辰巳午未申酉戌亥';
-const elementZh = ['木','火','土','金','水'];
 const branchEl = [4,2,0,0,2,1,1,2,3,3,2,4];
 const animals = ['Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'];
 const siteURL = 'https://bazi-elements.pages.dev/';
 let previewOpen = false;
 const mod = (n,m) => ((n % m) + m) % m;
-const stemLabel = i => stemPolarity[i] + ' ' + elements[Math.floor(i/2)];
+const elName = i => elements[i];
 
 const styles = [
-  ['Forest Green / Sage','#3a7d5c','#9ab39f','Wear breathable cotton or linen with green accents to create a fresh, clear look.','Take one small step toward a meaningful goal.'],
-  ['Terracotta / Warm Amber','#c85a32','#d5b67c','Try a warm terracotta scarf, shirt or amber accessory.','Express appreciation to someone who matters.'],
-  ['Sand / Warm Ochre','#b88b4a','#dfd3be','Choose sand or oat-colored layers for a composed, grounded look.','Create a calm and organized space.'],
-  ['Ivory / Cool Slate','#ebe5d8','#7a8288','Choose clean lines in ivory or slate grey and keep accessories simple.','Let go of one unnecessary task.'],
-  ['Deep Navy / Slate Blue','#2f6690','#7f98ad','Reach for soft, flowing fabrics in navy or deep blue.','Pause, listen and allow room for change.']
+  [
+    "Forest Green / Sage",
+    "#3a7d5c",
+    "#9ab39f",
+    "Wear breathable cotton or linen with green accents to create a fresh, clear look.",
+    "Take one small step toward a meaningful goal."
+  ],
+  [
+    "Terracotta / Warm Amber",
+    "#c85a32",
+    "#d5b67c",
+    "Try a warm terracotta scarf, shirt or amber accessory.",
+    "Express appreciation to someone who matters."
+  ],
+  [
+    "Sand / Warm Ochre",
+    "#b88b4a",
+    "#dfd3be",
+    "Choose sand or oat-colored layers for a composed, grounded look.",
+    "Create a calm and organized space."
+  ],
+  [
+    "Ivory / Cool Slate",
+    "#ebe5d8",
+    "#7a8288",
+    "Choose clean lines in ivory or slate grey and keep accessories simple.",
+    "Let go of one unnecessary task."
+  ],
+  [
+    "Deep Navy / Slate Blue",
+    "#2f6690",
+    "#7f98ad",
+    "Reach for soft, flowing fabrics in navy or deep blue.",
+    "Pause, listen and allow room for change."
+  ]
 ];
+
 const directions = {
-  east:[0,'East · Wood','Choose an open spot with natural light and a clear desk.'],
-  south:[1,'South · Fire','Choose warm, welcoming front light without glare.'],
-  west:[3,'West · Metal','Organize your agenda and key facts before you begin.'],
-  north:[4,'North · Water','Pick a quieter setting and listen before committing.'],
-  remote:[2,'Your Space','Face soft front light, close extra tabs and allow two quiet minutes.']
+  "east": [
+    0,
+    "East · Wood",
+    "Choose an open spot with natural light and a clear desk."
+  ],
+  "south": [
+    1,
+    "South · Fire",
+    "Choose warm, welcoming front light without glare."
+  ],
+  "west": [
+    3,
+    "West · Metal",
+    "Organize your agenda and key facts before you begin."
+  ],
+  "north": [
+    4,
+    "North · Water",
+    "Pick a quieter setting and listen before committing."
+  ],
+  "remote": [
+    2,
+    "Your Space",
+    "Face soft front light, close extra tabs and allow two quiet minutes."
+  ]
 };
+
 const moods = {
-  anxious:['Move with intention, not pressure.','Nerves can mean that you care. Let preparation carry some of the weight.','I can take one clear step at a time.','Write down your core message before you begin.'],
-  ready:['Let confidence meet patience.','Make space for the other person to speak.','I can be prepared and still stay curious.','Pause briefly before answering key questions.'],
-  stuck:['Clarity begins with a small step.','You do not need every answer before beginning.','I can begin without knowing every answer.','Pick one small, reversible action you can finish today.'],
-  tired:['Give yourself room to restore.','Protect your attention and energy for what matters.','Rest is part of moving forward.','Trim extra errands and keep your opening simple.']
+  "anxious": [
+    "Move with intention, not pressure.",
+    "Nerves can mean that you care. Let preparation carry some of the weight.",
+    "I can take one clear step at a time.",
+    "Write down your core message before you begin."
+  ],
+  "ready": [
+    "Let confidence meet patience.",
+    "Make space for the other person to speak.",
+    "I can be prepared and still stay curious.",
+    "Pause briefly before answering key questions."
+  ],
+  "stuck": [
+    "Clarity begins with a small step.",
+    "You do not need every answer before beginning.",
+    "I can begin without knowing every answer.",
+    "Pick one small, reversible action you can finish today."
+  ],
+  "tired": [
+    "Give yourself room to restore.",
+    "Protect your attention and energy for what matters.",
+    "Rest is part of moving forward.",
+    "Trim extra errands and keep your opening simple."
+  ]
 };
+
 const climate = {
-  balanced:'Choose familiar, comfortable textures.',
-  coastal:'Light, breathable fabrics may feel comfortable.',
-  warm:'Allow room for airflow and unhurried pacing.',
-  cool:'Bring a comfortable extra layer if needed.'
+  "balanced": "Choose familiar, comfortable textures.",
+  "coastal": "Light, breathable fabrics may feel comfortable.",
+  "warm": "Allow room for airflow and unhurried pacing.",
+  "cool": "Bring a comfortable extra layer if needed."
 };
+
 const goals = {
-  meeting:'Write down three key points to communicate.',
-  interview:'Prepare one concrete example of solving a problem.',
-  love:'Bring a genuine, open-ended question.',
-  travel:'Confirm route, weather and essential documents.',
-  growth:'Choose one focused task you can finish.',
-  business:'Clarify scope, numbers and next steps before agreeing.'
+  "meeting": "Write down three key points to communicate.",
+  "interview": "Prepare one concrete example of solving a problem.",
+  "love": "Bring a genuine, open-ended question.",
+  "travel": "Confirm route, weather and essential documents.",
+  "growth": "Choose one focused task you can finish.",
+  "business": "Clarify scope, numbers and next steps before agreeing."
 };
+
 const approaches = {
-  balanced:'Stay steady on your key points and open to changes.',
-  active:'Open with a clear intention and a specific next step.',
-  gentle:'Listen first, then respond warmly and clearly.'
+  "balanced": "Stay steady on your key points and open to changes.",
+  "active": "Open with a clear intention and a specific next step.",
+  "gentle": "Listen first, then respond warmly and clearly."
 };
+
 const options = {
-  tz:['Local time','America/New_York','America/Los_Angeles','Europe/London','Asia/Shanghai','Australia/Sydney'],
-  cl:[['balanced','Balanced / Temperate'],['coastal','Coastal / Humid'],['warm','Warm / Sunny'],['cool','Cool / Northern']],
-  di:[['east','East'],['south','South'],['west','West'],['north','North'],['remote','Online / Remote']],
-  ge:[['neutral','Prefer not to say'],['female','Female'],['male','Male'],['nonbinary','Non-binary']],
-  ap:[['balanced','Balanced'],['active','Direct & proactive'],['gentle','Gentle & receptive']],
-  goal:[['meeting','Important meeting'],['interview','Job interview'],['love','Date / Relationship'],['travel','Travel'],['growth','Personal growth'],['business','Business discussion']],
-  mi:[['anxious','Anxious / Overthinking'],['ready','Confident / Ready'],['stuck','Hesitant / Stuck'],['tired','Exhausted']]
+  "tz": [
+    [
+      "Local time",
+      "Local time"
+    ],
+    [
+      "America/New_York",
+      "America/New_York"
+    ],
+    [
+      "America/Los_Angeles",
+      "America/Los_Angeles"
+    ],
+    [
+      "Europe/London",
+      "Europe/London"
+    ],
+    [
+      "Asia/Shanghai",
+      "Asia/Shanghai"
+    ],
+    [
+      "Australia/Sydney",
+      "Australia/Sydney"
+    ]
+  ],
+  "cl": [
+    [
+      "balanced",
+      "Balanced / Temperate"
+    ],
+    [
+      "coastal",
+      "Coastal / Humid"
+    ],
+    [
+      "warm",
+      "Warm / Sunny"
+    ],
+    [
+      "cool",
+      "Cool / Northern"
+    ]
+  ],
+  "di": [
+    [
+      "east",
+      "East"
+    ],
+    [
+      "south",
+      "South"
+    ],
+    [
+      "west",
+      "West"
+    ],
+    [
+      "north",
+      "North"
+    ],
+    [
+      "remote",
+      "Online / Remote"
+    ]
+  ],
+  "ge": [
+    [
+      "neutral",
+      "Prefer not to say"
+    ],
+    [
+      "female",
+      "Female"
+    ],
+    [
+      "male",
+      "Male"
+    ],
+    [
+      "nonbinary",
+      "Non-binary"
+    ]
+  ],
+  "ap": [
+    [
+      "balanced",
+      "Balanced"
+    ],
+    [
+      "active",
+      "Direct & proactive"
+    ],
+    [
+      "gentle",
+      "Gentle & receptive"
+    ]
+  ],
+  "goal": [
+    [
+      "meeting",
+      "Important meeting"
+    ],
+    [
+      "interview",
+      "Job interview"
+    ],
+    [
+      "love",
+      "Date / Relationship"
+    ],
+    [
+      "travel",
+      "Travel"
+    ],
+    [
+      "growth",
+      "Personal growth"
+    ],
+    [
+      "business",
+      "Business discussion"
+    ]
+  ],
+  "mi": [
+    [
+      "anxious",
+      "Anxious / Overthinking"
+    ],
+    [
+      "ready",
+      "Confident / Ready"
+    ],
+    [
+      "stuck",
+      "Hesitant / Stuck"
+    ],
+    [
+      "tired",
+      "Exhausted"
+    ]
+  ]
 };
 
 function localDate(d) {
@@ -347,6 +564,9 @@ function computeChart(birth,time) {
   p.forEach(v=>{if(v){counts[Math.floor(v[0]/2)]++;counts[branchEl[v[1]]]++;}});
   return {p,ds,counts};
 }
+function masterLabel(i){
+  return (i%2?'Yin':'Yang')+' '+elements[Math.floor(i/2)]+' ('+stems[i]+' · '+stemZh[i]+')';
+}
 function swatches(id,style){
   $(id).replaceChildren();
   [style[1],style[2]].forEach(c=>{
@@ -357,14 +577,14 @@ function swatches(id,style){
 function renderDaily(){
   const now=new Date(), i=dayIndex(now,10), e=Math.floor(i/2), s=styles[e];
   $('dailyDate').textContent=now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-  $('dailyElement').textContent=stemLabel(i);
+  $('dailyElement').textContent=masterLabel(i);
   $('dailyColor').textContent='Daily color: '+s[0];
   $('dailyPrompt').textContent=s[4];
   swatches('dailySwatches',s);
 }
 function update(){
   const chart=computeChart($('bd').value,$('bt').value);
-  const valid=!!chart && $('bd').validity.valid;
+  const valid=!!chart && $('bd').validity.valid && $('bt').validity.valid;
   $('personalResults').hidden=!valid;
   $('resultHelp').hidden=valid;
   $('printBtn').disabled=!valid;
@@ -378,7 +598,7 @@ function update(){
   else if(mood==='ready' && [wealth,resource,output].includes(dir[0]))target=dir[0];
   const s=styles[target];
   $('greeting').textContent=mm[0];
-  $('theme').textContent='Day Master: '+stemLabel(chart.ds)+' · '+stemZh[chart.ds];
+  $('theme').textContent='Day Master: '+masterLabel(chart.ds);
   let cue='';
   if(gender==='male' && chart.ds%2===0)cue='If a direct approach suits you, choose one clear first step.';
   else if(gender==='female' && chart.ds%2===1)cue='If an observant approach suits you, allow time to listen.';
@@ -387,49 +607,59 @@ function update(){
     const name=['Year','Month','Day ★','Hour'][i];
     if(!v)return '<div class="pillar"><small>'+name+'</small><strong>—</strong><small>Time unknown</small></div>';
     const [a,b]=v;
-    const tip='Stem: '+stemLabel(a)+' ('+stemZh[a]+') / Branch: '+animals[b]+' ('+stemPolarity[b]+' '+elements[branchEl[b]]+', '+branchZh[b]+')';
-    return '<div class="pillar '+(i===2?'dm':'')+'" title="'+tip+'"><small>'+name+'</small><strong>'+stemZh[a]+branchZh[b]+'</strong><small>'+stemLabel(a)+'</small><small>'+animals[b]+'</small></div>';
+    return '<div class="pillar '+(i===2?'dm':'')+'"><small>'+name+'</small><strong lang="zh">'+stemZh[a]+branchZh[b]+'</strong><small>'+stems[a]+' '+branches[b]+'</small><small>'+elName(Math.floor(a/2))+' / '+elName(branchEl[b])+' · '+animals[b]+'</small></div>';
   }).join('');
   const total=chart.counts.reduce((a,b)=>a+b,0);
-  $('elStrip').innerHTML=chart.counts.map((n,i)=>'<div class="meter"><strong>'+elements[i]+'</strong><div class="track" aria-hidden="true"><div class="fill" style="width:'+(n/total*100)+'%;background:'+colors[i]+'"></div></div><span>'+n+'/'+total+'</span></div>').join('');
+  $('elStrip').innerHTML=chart.counts.map((n,i)=>'<div class="meter"><strong>'+elName(i)+'</strong><div class="track" aria-hidden="true"><div class="fill" style="width:'+(n/total*100)+'%;background:'+colors[i]+'"></div></div><span>'+n+'/'+total+'</span></div>').join('');
   const windows=['7:00–9:00 AM','9:00–11:00 AM','1:00–3:00 PM','3:00–5:00 PM','5:00–7:00 PM'];
   $('window').textContent=mood==='tired'?windows[2]:approach==='gentle'&&target===3?'10:00 AM–12:00 PM':windows[target];
-  const plan=dateFrom($('pd').value);
+  const plan=$('pd').validity.valid?dateFrom($('pd').value):null;
   $('dateout').textContent=(plan?localDate(plan):'Chosen date')+' · '+$('tz').selectedOptions[0].textContent;
   let relation='';
   if(plan){
     const pe=Math.floor(dayIndex(plan,10)/2);
     relation=pe===resource?'Resource · support':pe===output?'Output · expression':pe===wealth?'Wealth · practical action':pe===power?'Power · structure':'Peer · cooperation';
   }
-  $('timingNote').textContent=(relation?relation+' · ':'')+'Element inspiration: '+elements[target];
+  $('timingNote').textContent=(relation?relation+' · ':'')+'Element inspiration: '+elName(target);
   swatches('swatches',s);
   $('colors').textContent=s[0];$('wardrobe').textContent=s[3];
   $('direction').textContent=dir[1];$('setting').textContent=dir[2];
   $('anchor').textContent='“'+mm[2]+'”';$('action').textContent=mm[3];
   $('steps').replaceChildren();
-  [goals[$('goal').value],'Take one calm breath and check your posture.',approaches[approach]].forEach(v=>{const li=document.createElement('li');li.textContent=v;$('steps').append(li);});
+  [goals[$('goal').value],'Take one calm breath and check your posture.',approaches[approach]].forEach(v=>{
+    const li=document.createElement('li');li.textContent=v;$('steps').append(li);
+  });
 }
 async function shareBazi(){
-  if(navigator.share){try{await navigator.share({title:'BaZi Elements',text:'Free BaZi Calculator and Five Elements Guide',url:siteURL});return;}catch(e){if(e.name==='AbortError')return;}}
-  try{await navigator.clipboard.writeText(siteURL);$('shareStatus').textContent='Website link copied!';}catch(e){window.prompt('Copy website link',siteURL);}
+  if(navigator.share){
+    try{await navigator.share({title:'BaZi Elements',text:'Free BaZi Calculator and Five Elements Guide',url:siteURL});return;}
+    catch(e){if(e.name==='AbortError')return;}
+  }
+  try{await navigator.clipboard.writeText(siteURL);$('shareStatus').textContent='Website link copied!';}
+  catch(e){window.prompt('Copy website link',siteURL);}
 }
-Object.entries(options).forEach(([id,items])=>{
-  const select=$(id);
-  items.forEach(item=>{
-    const [val,label]=Array.isArray(item)?item:[item,item];
-    select.add(new Option(label,val));
+function initialize(){
+  Object.entries(options).forEach(([id,items])=>{
+    const select=$(id);
+    select.replaceChildren();
+    items.forEach(([value,label])=>select.add(new Option(label,value)));
   });
-});
-$('heroElements').innerHTML=elements.map((e,i)=>'<div><b style="background:'+colors[i]+'">'+elementZh[i]+'</b>'+e+'</div>').join('');
-$('bd').max=localDate(new Date());
-$('pd').value=localDate(new Date());
-document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',update);el.addEventListener('change',update);});
-$('shareBtn').addEventListener('click',shareBazi);
-$('printBtn').addEventListener('click',()=>window.print());
-$('preview').addEventListener('click',()=>{previewOpen=!previewOpen;$('extra').hidden=!previewOpen;$('preview').setAttribute('aria-expanded',String(previewOpen));$('preview').textContent=previewOpen?'Close guide outline':'Preview guide outline';});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderDaily();});
-renderDaily();
-update();
+  $('bd').max=localDate(new Date());
+  $('pd').value=localDate(new Date());
+  document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',update);el.addEventListener('change',update);});
+  $('shareBtn').addEventListener('click',shareBazi);
+  $('printBtn').addEventListener('click',()=>window.print());
+  $('preview').addEventListener('click',()=>{
+    previewOpen=!previewOpen;
+    $('extra').hidden=!previewOpen;
+    $('preview').setAttribute('aria-expanded',String(previewOpen));
+    $('preview').textContent=previewOpen?'Close guide outline':'Preview guide outline';
+  });
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderDaily();});
+  renderDaily();
+  update();
+}
+initialize();
 </script>
 </body>
 </html>
