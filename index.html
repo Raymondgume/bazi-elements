@@ -25,7 +25,7 @@
     "name":"BaZi Elements",
     "url":"https://bazi-elements.pages.dev/",
     "description":"Free BaZi calculator and Five Elements guide for cultural exploration and personal reflection.",
-    "inLanguage":["en","zh-CN"]
+    "inLanguage":"en"
   }
   </script>
   <style>
@@ -33,15 +33,12 @@
   *{box-sizing:border-box}html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,"Times New Roman",serif}
   header,nav,main,footer{max-width:1050px;margin:auto;padding:24px}
-  header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--border)}
+  header{display:flex;justify-content:center;align-items:center;text-align:center;border-bottom:1px solid var(--border)}
   .brand{color:var(--jade);font-size:25px;text-decoration:none}
   .brand small{display:block;letter-spacing:1px}
   .nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 20px;border-bottom:1px solid var(--border);padding:12px 20px;font:600 14px/1.5 Arial,sans-serif}
   a{color:var(--jade)}a:hover{color:var(--gold)}
   .nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
-  .lang{display:flex;background:#fff;border:1px solid var(--border);border-radius:30px;padding:3px}
-  .lang button{background:transparent;color:var(--muted);margin:0;border:0;border-radius:30px;padding:8px 13px}
-  .lang button[aria-pressed=true]{color:#fff;background:var(--jade)}
   p,small,label,input,select,button,li,.eyebrow,.primary,.meter{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
   p,small{color:var(--muted)}p{margin:10px 0}small{font-size:12px}
   h1,h2,h3{font-weight:normal;line-height:1.25;margin:8px 0;color:var(--jade)}
@@ -91,17 +88,13 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="/">◉ BaZi Elements<small data-zh="五行 · 天地人和">FIVE ELEMENTS · WU XING</small></a>
-  <div class="lang" role="group" aria-label="Language">
-    <button id="btn-en" type="button" aria-pressed="true">English</button>
-    <button id="btn-zh" type="button" aria-pressed="false">中文</button>
-  </div>
+  <a class="brand" href="/">◉ BaZi Elements<small>FIVE ELEMENTS · WU XING</small></a>
 </header>
 <nav class="nav" aria-label="Main navigation">
-  <a href="#calculator" data-zh="免费八字排盘">Free BaZi Calculator</a>
-  <a href="#what-is-bazi" data-zh="认识八字">Learn BaZi</a>
-  <a href="/five-elements" data-route="/five-elements" data-zh="五行详解">Five Elements</a>
-  <a href="/horoscope-2027" data-route="/horoscope-2027" data-zh="2027 羊年运程">2027 Horoscope</a>
+  <a href="#calculator">Free BaZi Calculator</a>
+  <a href="#what-is-bazi">Learn BaZi</a>
+  <a href="/five-elements">Five Elements</a>
+  <a href="/horoscope-2027">2027 Horoscope</a>
 </nav>
 <main>
 <section class="hero">
@@ -120,208 +113,204 @@
     <path d="M100 72 A28 28 0 0 1 100 128 A14 14 0 0 1 100 100 A14 14 0 0 0 100 72" fill="#faf7f2"/>
     <circle cx="100" cy="86" r="4" fill="#1e463a"/><circle cx="100" cy="114" r="4" fill="#faf7f2"/>
   </svg>
-  <div class="eyebrow" data-zh="天时 · 地利 · 人和">Heaven · Earth · Human Harmony</div>
-  <h1 data-zh="免费八字排盘与五行指南">Free BaZi Calculator &amp; Five Elements Guide</h1>
-  <p data-zh="探索你的八字四柱、日主、五行色彩与日常生活仪式，找到适合自己的准备节奏。">Discover your Four Pillars, Day Master, Five Elements, personal colors and grounded everyday rituals.</p>
+  <div class="eyebrow">Heaven · Earth · Human Harmony</div>
+  <h1>Free BaZi Calculator &amp; Five Elements Guide</h1>
+  <p>Discover your Four Pillars, Day Master, Five Elements, personal colors and grounded everyday rituals.</p>
   <div class="elements" id="heroElements"></div>
-  <a class="primary" href="#calculator" data-zh="开始免费八字测算">Calculate My BaZi — Free</a>
-  <p><small data-zh="完全免费 · 无需注册 · 测算在浏览器中进行">100% Free · No sign-up required · Calculations run in your browser</small></p>
+  <a class="primary" href="#calculator">Calculate My BaZi — Free</a>
+  <p><small>100% Free · No sign-up required · Calculations run in your browser</small></p>
   <div class="daily">
     <small id="dailyDate"></small>
-    <h2 data-zh="今日五行生活指南">Today's Five Elements Guide</h2>
+    <h2>Today's Five Elements Guide</h2>
     <h3 id="dailyElement"></h3>
     <div id="dailySwatches"></div>
     <p id="dailyColor"></p>
     <p id="dailyPrompt"></p>
-    <small data-zh="每日传统文化意象与生活反思，并非未来预测。">A daily symbolic reflection inspired by Chinese tradition, not a prediction.</small>
+    <small>A daily symbolic reflection inspired by Chinese tradition, not a prediction.</small>
   </div>
   <div class="links">
-    <a href="/five-elements" data-route="/five-elements" data-zh="探索你的五行">Explore the Five Elements</a>
-    <a href="/horoscope-2027" data-route="/horoscope-2027" data-zh="2027 丁未羊年运程">2027 Chinese Horoscope</a>
+    <a href="/five-elements">Explore the Five Elements</a>
+    <a href="/horoscope-2027">2027 Chinese Horoscope</a>
   </div>
-  <button class="secondary" type="button" id="shareBtn" data-zh="分享给朋友">Share with a Friend</button>
+  <button class="secondary" type="button" id="shareBtn">Share with a Friend</button>
   <p id="shareStatus" role="status"></p>
 </section>
 <noscript><p>Please enable JavaScript to use the calculator. The cultural guides below remain available.</p></noscript>
 <section class="panel" id="calculator">
-  <div class="eyebrow" data-zh="天时">Heaven · Timing</div>
-  <h2 data-zh="出生信息与计划日期">Your birth &amp; your moment</h2>
-  <p data-zh="输入公历生日，结果将自动显示。出生时间可以留空。">Enter your Gregorian birth date to see your results automatically. Birth time is optional.</p>
+  <div class="eyebrow">Heaven · Timing</div>
+  <h2>Your birth &amp; your moment</h2>
+  <p>Enter your Gregorian birth date to see your results automatically. Birth time is optional.</p>
   <div class="fields">
-    <div><label for="bd" data-zh="出生日期">Birth date</label><input id="bd" type="date" min="1900-01-01"></div>
-    <div><label for="bt" data-zh="出生时间（可选）">Birth time (optional)</label><input id="bt" type="time"></div>
-    <div><label for="pd" data-zh="计划日期">Planned date</label><input id="pd" type="date" min="1900-01-01" max="2100-12-31"></div>
-    <div><label for="tz" data-zh="计划事项时区（时钟标签）">Event time zone (clock label)</label><select id="tz"></select></div>
+    <div><label for="bd">Birth date</label><input id="bd" type="date" min="1900-01-01"></div>
+    <div><label for="bt">Birth time (optional)</label><input id="bt" type="time"></div>
+    <div><label for="pd">Planned date</label><input id="pd" type="date" min="1900-01-01" max="2100-12-31"></div>
+    <div><label for="tz">Event time zone (clock label)</label><select id="tz"></select></div>
   </div>
 </section>
 <section class="panel" id="earth">
-  <div class="eyebrow" data-zh="地利">Earth · Space</div>
-  <h2 data-zh="成长环境与行动方位">Your surroundings</h2>
+  <div class="eyebrow">Earth · Space</div>
+  <h2>Your surroundings</h2>
   <div class="fields">
-    <div><label for="cl" data-zh="出生地气候">Birth region climate</label><select id="cl"></select></div>
-    <div><label for="di" data-zh="目的地 / 行动方位">Destination / Direction</label><select id="di"></select></div>
+    <div><label for="cl">Birth region climate</label><select id="cl"></select></div>
+    <div><label for="di">Destination / Direction</label><select id="di"></select></div>
   </div>
 </section>
 <section class="panel" id="human">
-  <div class="eyebrow" data-zh="人和">Human Harmony</div>
-  <h2 data-zh="你今天看重什么？">What matters to you today?</h2>
+  <div class="eyebrow">Human Harmony</div>
+  <h2>What matters to you today?</h2>
   <div class="fields">
-    <div><label for="ge" data-zh="性别（可选）">Gender (optional)</label><select id="ge"></select></div>
-    <div><label for="ap" data-zh="偏好的行事方式">Preferred approach</label><select id="ap"></select></div>
-    <div><label for="goal" data-zh="当前主要事项">Your intention</label><select id="goal"></select></div>
-    <div><label for="mi" data-zh="当下心态">Current mindset</label><select id="mi"></select></div>
+    <div><label for="ge">Gender (optional)</label><select id="ge"></select></div>
+    <div><label for="ap">Preferred approach</label><select id="ap"></select></div>
+    <div><label for="goal">Your intention</label><select id="goal"></select></div>
+    <div><label for="mi">Current mindset</label><select id="mi"></select></div>
   </div>
 </section>
-<p id="resultHelp" data-zh="填写出生日期后，即可免费查看你的个人指南。">Enter your birth date to discover your free personal guide.</p>
+<p id="resultHelp">Enter your birth date to discover your free personal guide.</p>
 <section id="personalResults" aria-live="polite" hidden>
   <div class="panel">
-    <div class="eyebrow" data-zh="你的八字与日主">Your BaZi &amp; Day Master</div>
+    <div class="eyebrow">Your BaZi &amp; Day Master</div>
     <h2 id="greeting"></h2>
     <p id="theme"></p><p id="intro"></p>
     <div class="pillars" id="pillars"></div>
-    <h3 data-zh="五行分布">Five Elements Distribution</h3>
+    <h3>Five Elements Distribution</h3>
     <div id="elStrip"></div>
-    <small data-zh="仅统计已知天干地支的表层五行，不含藏干或完整旺衰分析。年月柱采用节气近似日期。">Visible stem and branch counts only; not hidden stems or a full strength analysis. Year and month pillars use approximate solar-term dates.</small>
+    <small>Visible stem and branch counts only; not hidden stems or a full strength analysis. Year and month pillars use approximate solar-term dates.</small>
   </div>
   <div class="results">
     <div class="panel">
-      <div class="eyebrow" data-zh="天时 · 时段参考">Heaven · Timing</div>
-      <h3 data-zh="建议时段">Suggested Time Window</h3>
+      <div class="eyebrow">Heaven · Timing</div>
+      <h3>Suggested Time Window</h3>
       <div class="number" id="window"></div><p id="dateout"></p><p id="timingNote"></p>
-      <small data-zh="象征性时间参考，并非吉凶预测或时区换算。">Symbolic timing, not a prediction or time-zone conversion.</small>
+      <small>Symbolic timing, not a prediction or time-zone conversion.</small>
     </div>
     <div class="panel">
-      <div class="eyebrow" data-zh="五行 · 个人风格">Five Elements · Personal Style</div>
-      <h3 data-zh="着装与色彩提示">Wardrobe &amp; Color Cues</h3>
+      <div class="eyebrow">Five Elements · Personal Style</div>
+      <h3>Wardrobe &amp; Color Cues</h3>
       <div id="swatches"></div><h3 id="colors"></h3><p id="wardrobe"></p>
     </div>
     <div class="panel">
-      <div class="eyebrow" data-zh="地利 · 空间">Earth · Space</div>
-      <h3 data-zh="方位与场域建议">Direction &amp; Setting</h3>
+      <div class="eyebrow">Earth · Space</div>
+      <h3>Direction &amp; Setting</h3>
       <div class="number" id="direction"></div><p id="setting"></p>
     </div>
     <div class="panel">
-      <div class="eyebrow" data-zh="人和 · 心态">Human Harmony · Mindset</div>
-      <h3 data-zh="内在定心句">Your Inner Compass</h3>
+      <div class="eyebrow">Human Harmony · Mindset</div>
+      <h3>Your Inner Compass</h3>
       <p id="anchor"></p><p id="action"></p>
     </div>
   </div>
   <div class="panel">
-    <h3 data-zh="出发前的三个小步骤">Three small steps before you go</h3>
+    <h3>Three small steps before you go</h3>
     <ol id="steps"></ol>
   </div>
 </section>
 <section class="panel offer">
-  <h2 data-zh="免费个人指南与打印">Free Personal Harmony Guide</h2>
-  <p data-zh="免费查看、分享和打印你当前的个人指南。无需付费或注册。">View, share and print your personal guide for free. No payment or sign-up required.</p>
-  <button id="preview" type="button" aria-expanded="false" data-zh="查看指南大纲">Preview guide outline</button>
-  <button id="printBtn" type="button" class="secondary" data-zh="打印个人指南" disabled>Print your guide</button>
+  <h2>Free Personal Harmony Guide</h2>
+  <p>View, share and print your personal guide for free. No payment or sign-up required.</p>
+  <button id="preview" type="button" aria-expanded="false">Preview guide outline</button>
+  <button id="printBtn" type="button" class="secondary" disabled>Print your guide</button>
   <div id="extra" hidden>
     <ul>
-      <li data-zh="四柱八字、日主与五行结构">Four Pillars, Day Master and Five Elements</li>
-      <li data-zh="色彩、衣着与空间建议">Color, clothing and space cues</li>
-      <li data-zh="个人心态与行动清单">Personal reflection and action checklist</li>
+      <li>Four Pillars, Day Master and Five Elements</li>
+      <li>Color, clothing and space cues</li>
+      <li>Personal reflection and action checklist</li>
     </ul>
-    <a href="/horoscope-2027" data-route="/horoscope-2027" data-zh="阅读2027年度运程专题">Explore the 2027 horoscope guide</a>
+    <a href="/horoscope-2027">Explore the 2027 horoscope guide</a>
   </div>
 </section>
 <section class="panel" id="learn">
-  <div class="eyebrow" data-zh="知识 · 文化背景">Knowledge · Cultural Guide</div>
-  <h2 data-zh="了解八字与五行智慧">Discover the Wisdom of BaZi</h2>
+  <div class="eyebrow">Knowledge · Cultural Guide</div>
+  <h2>Discover the Wisdom of BaZi</h2>
   <article id="what-is-bazi">
-    <h3 data-zh="什么是八字四柱？">What Is BaZi?</h3>
-    <p data-zh="八字又称四柱，由出生年、月、日、时的天干与地支组合而成。日柱的天干称为日主，是传统八字解读的核心。">BaZi, or the Four Pillars of Destiny, is a traditional Chinese astrology system that uses the year, month, day and hour of birth. Each pillar consists of a Heavenly Stem and an Earthly Branch. The Heavenly Stem of the birth day is called the Day Master.</p>
+    <h3>What Is BaZi?</h3>
+    <p>BaZi, or the Four Pillars of Destiny, is a traditional Chinese astrology system that uses the year, month, day and hour of birth. Each pillar consists of a Heavenly Stem and an Earthly Branch. The Heavenly Stem of the birth day is called the Day Master.</p>
   </article>
   <article id="five-elements">
-    <h3 data-zh="认识五行">Understanding the Five Elements</h3>
-    <p data-zh="五行指木、火、土、金、水，是传统中国哲学中描述变化、互动与平衡的五种意象。">The Five Elements, or Wu Xing, are Wood, Fire, Earth, Metal and Water. They symbolize interacting patterns of change and balance in traditional Chinese philosophy.</p>
+    <h3>Understanding the Five Elements</h3>
+    <p>The Five Elements, or Wu Xing, are Wood, Fire, Earth, Metal and Water. They symbolize interacting patterns of change and balance in traditional Chinese philosophy.</p>
     <ul>
-      <li data-zh="木：生长、绿色、东方。">Wood: growth, green, East.</li>
-      <li data-zh="火：表达、红色、南方。">Fire: expression, red, South.</li>
-      <li data-zh="土：稳定、黄色、中央。">Earth: stability, yellow, Center.</li>
-      <li data-zh="金：清晰、白色、西方。">Metal: clarity, white, West.</li>
-      <li data-zh="水：灵活、蓝黑色、北方。">Water: adaptability, blue and black, North.</li>
+      <li>Wood: growth, green, East.</li>
+      <li>Fire: expression, red, South.</li>
+      <li>Earth: stability, yellow, Center.</li>
+      <li>Metal: clarity, white, West.</li>
+      <li>Water: adaptability, blue and black, North.</li>
     </ul>
-    <a href="/five-elements" data-route="/five-elements" data-zh="阅读完整五行指南">Read the complete Five Elements guide</a>
+    <a href="/five-elements">Read the complete Five Elements guide</a>
   </article>
   <article id="fire-goat-2027">
-    <h3 data-zh="2027 丁未火羊年">2027 Year of the Fire Goat</h3>
-    <p data-zh="在中国生肖传统中，丁未羊年常与创造力、关怀及协作相联系。探索十二生肖的象征性年度生活参考。">In Chinese zodiac tradition, the Fire Goat is associated with creativity, compassion and cooperation. Explore symbolic annual reflections for the twelve zodiac animals.</p>
-    <a href="/horoscope-2027" data-route="/horoscope-2027" data-zh="阅读2027羊年运程">Read the 2027 Chinese Horoscope</a>
+    <h3>2027 Year of the Fire Goat</h3>
+    <p>In Chinese zodiac tradition, the Fire Goat is associated with creativity, compassion and cooperation. Explore symbolic annual reflections for the twelve zodiac animals.</p>
+    <a href="/horoscope-2027">Read the 2027 Chinese Horoscope</a>
   </article>
 </section>
 </main>
 <footer>
-  <h2 data-zh="八字五行">BaZi Elements</h2>
-  <p data-zh="传统智慧 · 当代觉察">Ancient Wisdom. Modern Discovery.</p>
-  <small data-zh="本网站用于传统文化探索、娱乐和自我反思，不保证结果，不替代专业建议。">For cultural exploration, entertainment and personal reflection. Not a guarantee of outcomes or a substitute for professional advice.</small>
+  <h2>BaZi Elements</h2>
+  <p>Ancient Wisdom. Modern Discovery.</p>
+  <small>For cultural exploration, entertainment and personal reflection. Not a guarantee of outcomes or a substitute for professional advice.</small>
 </footer>
 <script>
 const $ = id => document.getElementById(id);
 const elements = ['Wood','Fire','Earth','Metal','Water'];
-const elementZh = ['木','火','土','金','水'];
 const colors = ['#3a7d5c','#c85a32','#b88b4a','#7a8288','#2f6690'];
 const stemPolarity = ['Yang','Yin','Yang','Yin','Yang','Yin','Yang','Yin','Yang','Yin'];
 const stemZh = '甲乙丙丁戊己庚辛壬癸';
 const branchZh = '子丑寅卯辰巳午未申酉戌亥';
+const elementZh = ['木','火','土','金','水'];
 const branchEl = [4,2,0,0,2,1,1,2,3,3,2,4];
 const animals = ['Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'];
-const animalZh = '鼠牛虎兔龙蛇马羊猴鸡狗猪';
 const siteURL = 'https://bazi-elements.pages.dev/';
-let lang = 'en';
 let previewOpen = false;
-const L = (en,zh) => lang === 'zh' ? zh : en;
 const mod = (n,m) => ((n % m) + m) % m;
-const elName = i => L(elements[i],elementZh[i]);
 const stemLabel = i => stemPolarity[i] + ' ' + elements[Math.floor(i/2)];
 
 const styles = [
-  ['Forest Green / Sage','森绿 / 鼠尾草绿','#3a7d5c','#9ab39f','Wear breathable cotton or linen with green accents to create a fresh, clear look.','选择透气棉麻与森绿色点缀，带来清爽自然的感受。','Take one small step toward a meaningful goal.','选择一个值得坚持的目标，今天迈出小小一步。'],
-  ['Terracotta / Warm Amber','赤陶 / 暖琥珀色','#c85a32','#d5b67c','Try a warm terracotta scarf, shirt or amber accessory.','尝试赤陶色围巾、衬衫或暖色饰品，增添亲和力。','Express appreciation to someone who matters.','向一位重要的人表达真诚的感谢。'],
-  ['Sand / Warm Ochre','沙色 / 暖赭石','#b88b4a','#dfd3be','Choose sand or oat-colored layers for a composed, grounded look.','选择沙色、燕麦色等沉稳舒适的搭配。','Create a calm and organized space.','整理身边环境，让生活多一点安稳。'],
-  ['Ivory / Cool Slate','象牙白 / 冷岩灰','#ebe5d8','#7a8288','Choose clean lines in ivory or slate grey and keep accessories simple.','采用利落剪裁、象牙白或岩灰色，配饰保持简洁。','Let go of one unnecessary task.','放下一件不必要的事务，留出空间。'],
-  ['Deep Navy / Slate Blue','深海蓝 / 黛蓝灰','#2f6690','#7f98ad','Reach for soft, flowing fabrics in navy or deep blue.','选择深蓝色与柔软、流动感较强的衣料。','Pause, listen and allow room for change.','放慢节奏，认真倾听，保持灵活。']
+  ['Forest Green / Sage','#3a7d5c','#9ab39f','Wear breathable cotton or linen with green accents to create a fresh, clear look.','Take one small step toward a meaningful goal.'],
+  ['Terracotta / Warm Amber','#c85a32','#d5b67c','Try a warm terracotta scarf, shirt or amber accessory.','Express appreciation to someone who matters.'],
+  ['Sand / Warm Ochre','#b88b4a','#dfd3be','Choose sand or oat-colored layers for a composed, grounded look.','Create a calm and organized space.'],
+  ['Ivory / Cool Slate','#ebe5d8','#7a8288','Choose clean lines in ivory or slate grey and keep accessories simple.','Let go of one unnecessary task.'],
+  ['Deep Navy / Slate Blue','#2f6690','#7f98ad','Reach for soft, flowing fabrics in navy or deep blue.','Pause, listen and allow room for change.']
 ];
 const directions = {
-  east:[0,'East · Wood','东方 · 木','Choose an open spot with natural light and a clear desk.','选择光线柔和的开阔位置，保持桌面清爽。'],
-  south:[1,'South · Fire','南方 · 火','Choose warm, welcoming front light without glare.','选择明亮温和、没有刺眼反光的环境。'],
-  west:[3,'West · Metal','西方 · 金','Organize your agenda and key facts before you begin.','提前整理要点、资料与清单。'],
-  north:[4,'North · Water','北方 · 水','Pick a quieter setting and listen before committing.','寻找安静空间，认真倾听，再作表态。'],
-  remote:[2,'Your Space','居家 / 线上','Face soft front light, close extra tabs and allow two quiet minutes.','面对柔和前光，关闭无关窗口，留两分钟调整。']
+  east:[0,'East · Wood','Choose an open spot with natural light and a clear desk.'],
+  south:[1,'South · Fire','Choose warm, welcoming front light without glare.'],
+  west:[3,'West · Metal','Organize your agenda and key facts before you begin.'],
+  north:[4,'North · Water','Pick a quieter setting and listen before committing.'],
+  remote:[2,'Your Space','Face soft front light, close extra tabs and allow two quiet minutes.']
 };
 const moods = {
-  anxious:['Move with intention, not pressure.','带着心意前行，而不是带着压力。','Nerves can mean that you care. Let preparation carry some of the weight.','紧张说明你在乎，不必要求自己句句完美。','I can take one clear step at a time.','我可以一步一步把事情理顺。','Write down your core message before you begin.','开始前写下一句最想表达的核心观点。'],
-  ready:['Let confidence meet patience.','让自信与耐心同时在线。','Make space for the other person to speak.','给对方留出表达的空间。','I can be prepared and still stay curious.','我可以有底气，也可以保持好奇。','Pause briefly before answering key questions.','回答关键问题前先停顿片刻。'],
-  stuck:['Clarity begins with a small step.','清晰往往从小小的一步开始。','You do not need every answer before beginning.','不必把所有答案都想透才开始。','I can begin without knowing every answer.','不必样样确定，现在就可以开始。','Pick one small, reversible action you can finish today.','挑一件今天就能完成、可以调整的小事。'],
-  tired:['Give yourself room to restore.','允许自己保留恢复的空间。','Protect your attention and energy for what matters.','把有限的注意力与精力留给真正重要的事。','Rest is part of moving forward.','休息也是向前走的一部分。','Trim extra errands and keep your opening simple.','精简无关琐事，开场尽量简明。']
+  anxious:['Move with intention, not pressure.','Nerves can mean that you care. Let preparation carry some of the weight.','I can take one clear step at a time.','Write down your core message before you begin.'],
+  ready:['Let confidence meet patience.','Make space for the other person to speak.','I can be prepared and still stay curious.','Pause briefly before answering key questions.'],
+  stuck:['Clarity begins with a small step.','You do not need every answer before beginning.','I can begin without knowing every answer.','Pick one small, reversible action you can finish today.'],
+  tired:['Give yourself room to restore.','Protect your attention and energy for what matters.','Rest is part of moving forward.','Trim extra errands and keep your opening simple.']
 };
 const climate = {
-  balanced:['Choose familiar, comfortable textures.','选择熟悉舒适的材质与节奏。'],
-  coastal:['Light, breathable fabrics may feel comfortable.','可以选择清爽透气的衣料。'],
-  warm:['Allow room for airflow and unhurried pacing.','注意透气与节奏留白。'],
-  cool:['Bring a comfortable extra layer if needed.','可以根据天气准备一件舒适外套。']
+  balanced:'Choose familiar, comfortable textures.',
+  coastal:'Light, breathable fabrics may feel comfortable.',
+  warm:'Allow room for airflow and unhurried pacing.',
+  cool:'Bring a comfortable extra layer if needed.'
 };
 const goals = {
-  meeting:['Write down three key points to communicate.','列出三个希望对方记住的要点。'],
-  interview:['Prepare one concrete example of solving a problem.','准备一个解决问题的真实经历。'],
-  love:['Bring a genuine, open-ended question.','准备一个真诚开放的问题。'],
-  travel:['Confirm route, weather and essential documents.','核对路线、天气与随身证件。'],
-  growth:['Choose one focused task you can finish.','选择一个具体的小目标，专注完成。'],
-  business:['Clarify scope, numbers and next steps before agreeing.','确认数字、权责边界与下一步后再承诺。']
+  meeting:'Write down three key points to communicate.',
+  interview:'Prepare one concrete example of solving a problem.',
+  love:'Bring a genuine, open-ended question.',
+  travel:'Confirm route, weather and essential documents.',
+  growth:'Choose one focused task you can finish.',
+  business:'Clarify scope, numbers and next steps before agreeing.'
 };
 const approaches = {
-  balanced:['Stay steady on your key points and open to changes.','守住核心立场，同时对合理变化保持开放。'],
-  active:['Open with a clear intention and a specific next step.','开场亮明意图与下一步计划。'],
-  gentle:['Listen first, then respond warmly and clearly.','先认真倾听，再温和清晰地回应。']
+  balanced:'Stay steady on your key points and open to changes.',
+  active:'Open with a clear intention and a specific next step.',
+  gentle:'Listen first, then respond warmly and clearly.'
 };
 const options = {
-  tz:[['Local time','Local time','本地时间'],['America/New_York','America/New_York','美东时间'],['America/Los_Angeles','America/Los_Angeles','美西时间'],['Europe/London','Europe/London','伦敦时间'],['Asia/Shanghai','Asia/Shanghai','北京时间'],['Australia/Sydney','Australia/Sydney','悉尼时间']],
-  cl:[['balanced','Balanced / Temperate','四季温和'],['coastal','Coastal / Humid','沿海湿润'],['warm','Warm / Sunny','温暖向阳'],['cool','Cool / Northern','偏寒凉']],
-  di:[['east','East','东方'],['south','South','南方'],['west','West','西方'],['north','North','北方'],['remote','Online / Remote','线上 / 远程']],
-  ge:[['neutral','Prefer not to say','不透露'],['female','Female','女'],['male','Male','男'],['nonbinary','Non-binary','非二元']],
-  ap:[['balanced','Balanced','稳健居中'],['active','Direct & proactive','主动推进'],['gentle','Gentle & receptive','柔和顺应']],
-  goal:[['meeting','Important meeting','重要会议'],['interview','Job interview','求职面试'],['love','Date / Relationship','约会 / 感情'],['travel','Travel','出行 / 差旅'],['growth','Personal growth','个人成长'],['business','Business discussion','商务合作']],
-  mi:[['anxious','Anxious / Overthinking','焦虑 / 想得多'],['ready','Confident / Ready','笃定从容'],['stuck','Hesitant / Stuck','犹豫卡壳'],['tired','Exhausted','疲惫']]
+  tz:['Local time','America/New_York','America/Los_Angeles','Europe/London','Asia/Shanghai','Australia/Sydney'],
+  cl:[['balanced','Balanced / Temperate'],['coastal','Coastal / Humid'],['warm','Warm / Sunny'],['cool','Cool / Northern']],
+  di:[['east','East'],['south','South'],['west','West'],['north','North'],['remote','Online / Remote']],
+  ge:[['neutral','Prefer not to say'],['female','Female'],['male','Male'],['nonbinary','Non-binary']],
+  ap:[['balanced','Balanced'],['active','Direct & proactive'],['gentle','Gentle & receptive']],
+  goal:[['meeting','Important meeting'],['interview','Job interview'],['love','Date / Relationship'],['travel','Travel'],['growth','Personal growth'],['business','Business discussion']],
+  mi:[['anxious','Anxious / Overthinking'],['ready','Confident / Ready'],['stuck','Hesitant / Stuck'],['tired','Exhausted']]
 };
 
 function localDate(d) {
@@ -358,25 +347,19 @@ function computeChart(birth,time) {
   p.forEach(v=>{if(v){counts[Math.floor(v[0]/2)]++;counts[branchEl[v[1]]]++;}});
   return {p,ds,counts};
 }
-function masterLabel(i){
-  return L(
-    stemLabel(i) + ' · ' + stemZh[i],
-    stemZh[i] + (i%2?'阴':'阳') + elementZh[Math.floor(i/2)]
-  );
-}
 function swatches(id,style){
   $(id).replaceChildren();
-  [style[2],style[3]].forEach(c=>{
+  [style[1],style[2]].forEach(c=>{
     const span=document.createElement('span');
     span.className='swatch';span.style.background=c;span.setAttribute('aria-hidden','true');$(id).append(span);
   });
 }
 function renderDaily(){
   const now=new Date(), i=dayIndex(now,10), e=Math.floor(i/2), s=styles[e];
-  $('dailyDate').textContent=now.toLocaleDateString(L('en-US','zh-CN'),{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-  $('dailyElement').textContent=masterLabel(i);
-  $('dailyColor').textContent=L('Daily color: '+s[0],'今日参考色彩：'+s[1]);
-  $('dailyPrompt').textContent=L(s[6],s[7]);
+  $('dailyDate').textContent=now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  $('dailyElement').textContent=stemLabel(i);
+  $('dailyColor').textContent='Daily color: '+s[0];
+  $('dailyPrompt').textContent=s[4];
   swatches('dailySwatches',s);
 }
 function update(){
@@ -394,80 +377,59 @@ function update(){
   if(mood==='stuck')target=output;
   else if(mood==='ready' && [wealth,resource,output].includes(dir[0]))target=dir[0];
   const s=styles[target];
-  $('greeting').textContent=L(mm[0],mm[1]);
-  $('theme').textContent=L('Day Master: ','日主：')+masterLabel(chart.ds);
+  $('greeting').textContent=mm[0];
+  $('theme').textContent='Day Master: '+stemLabel(chart.ds)+' · '+stemZh[chart.ds];
   let cue='';
-  if(gender==='male' && chart.ds%2===0)cue=L('If a direct approach suits you, choose one clear first step.','若主动方式适合你，可以先迈出清晰的一步。');
-  else if(gender==='female' && chart.ds%2===1)cue=L('If an observant approach suits you, allow time to listen.','若观察式节奏适合你，可以先留出倾听的时间。');
-  $('intro').textContent=[L(mm[2],mm[3]),L(...climate[$('cl').value]),cue].filter(Boolean).join(' ');
+  if(gender==='male' && chart.ds%2===0)cue='If a direct approach suits you, choose one clear first step.';
+  else if(gender==='female' && chart.ds%2===1)cue='If an observant approach suits you, allow time to listen.';
+  $('intro').textContent=[mm[1],climate[$('cl').value],cue].filter(Boolean).join(' ');
   $('pillars').innerHTML=chart.p.map((v,i)=>{
-    const name=L(['Year','Month','Day ★','Hour'][i],['年柱','月柱','日柱 ★','时柱'][i]);
-    if(!v)return '<div class="pillar"><small>'+name+'</small><strong>—</strong><small>'+L('Time unknown','时辰未填')+'</small></div>';
+    const name=['Year','Month','Day ★','Hour'][i];
+    if(!v)return '<div class="pillar"><small>'+name+'</small><strong>—</strong><small>Time unknown</small></div>';
     const [a,b]=v;
-    const stemSub=L(stemLabel(a),elementZh[Math.floor(a/2)]);
-    const branchSub=L(animals[b]+' · '+branchZh[b],animalZh[b]+' · '+elementZh[branchEl[b]]);
     const tip='Stem: '+stemLabel(a)+' ('+stemZh[a]+') / Branch: '+animals[b]+' ('+stemPolarity[b]+' '+elements[branchEl[b]]+', '+branchZh[b]+')';
-    return '<div class="pillar '+(i===2?'dm':'')+'" title="'+tip+'"><small>'+name+'</small><strong>'+stemZh[a]+branchZh[b]+'</strong><small>'+stemSub+'</small><small>'+branchSub+'</small></div>';
+    return '<div class="pillar '+(i===2?'dm':'')+'" title="'+tip+'"><small>'+name+'</small><strong>'+stemZh[a]+branchZh[b]+'</strong><small>'+stemLabel(a)+'</small><small>'+animals[b]+'</small></div>';
   }).join('');
   const total=chart.counts.reduce((a,b)=>a+b,0);
-  $('elStrip').innerHTML=chart.counts.map((n,i)=>'<div class="meter"><strong>'+elName(i)+'</strong><div class="track" aria-hidden="true"><div class="fill" style="width:'+(n/total*100)+'%;background:'+colors[i]+'"></div></div><span>'+n+'/'+total+'</span></div>').join('');
+  $('elStrip').innerHTML=chart.counts.map((n,i)=>'<div class="meter"><strong>'+elements[i]+'</strong><div class="track" aria-hidden="true"><div class="fill" style="width:'+(n/total*100)+'%;background:'+colors[i]+'"></div></div><span>'+n+'/'+total+'</span></div>').join('');
   const windows=['7:00–9:00 AM','9:00–11:00 AM','1:00–3:00 PM','3:00–5:00 PM','5:00–7:00 PM'];
-  const windowsZh=['07:00–09:00','09:00–11:00','13:00–15:00','15:00–17:00','17:00–19:00'];
-  $('window').textContent=mood==='tired'?L(windows[2],windowsZh[2]):approach==='gentle'&&target===3?L('10:00 AM–12:00 PM','10:00–12:00'):L(windows[target],windowsZh[target]);
+  $('window').textContent=mood==='tired'?windows[2]:approach==='gentle'&&target===3?'10:00 AM–12:00 PM':windows[target];
   const plan=dateFrom($('pd').value);
-  $('dateout').textContent=(plan?localDate(plan):L('Chosen date','所选日期'))+' · '+$('tz').selectedOptions[0].textContent;
+  $('dateout').textContent=(plan?localDate(plan):'Chosen date')+' · '+$('tz').selectedOptions[0].textContent;
   let relation='';
   if(plan){
     const pe=Math.floor(dayIndex(plan,10)/2);
-    relation=pe===resource?L('Resource · support','印星 · 生助'):pe===output?L('Output · expression','食伤 · 表达'):pe===wealth?L('Wealth · practical action','财星 · 务实'):pe===power?L('Power · structure','官杀 · 结构'):L('Peer · cooperation','比劫 · 合作');
+    relation=pe===resource?'Resource · support':pe===output?'Output · expression':pe===wealth?'Wealth · practical action':pe===power?'Power · structure':'Peer · cooperation';
   }
-  $('timingNote').textContent=(relation?relation+' · ':'')+L('Element inspiration: ','参考五行：')+elName(target);
+  $('timingNote').textContent=(relation?relation+' · ':'')+'Element inspiration: '+elements[target];
   swatches('swatches',s);
-  $('colors').textContent=L(s[0],s[1]);$('wardrobe').textContent=L(s[4],s[5]);
-  $('direction').textContent=L(dir[1],dir[2]);$('setting').textContent=L(dir[3],dir[4]);
-  $('anchor').textContent='“'+L(mm[4],mm[5])+'”';$('action').textContent=L(mm[6],mm[7]);
+  $('colors').textContent=s[0];$('wardrobe').textContent=s[3];
+  $('direction').textContent=dir[1];$('setting').textContent=dir[2];
+  $('anchor').textContent='“'+mm[2]+'”';$('action').textContent=mm[3];
   $('steps').replaceChildren();
-  [L(...goals[$('goal').value]),L('Take one calm breath and check your posture.','轻缓呼吸一次，调整坐姿或站姿。'),L(...approaches[approach])].forEach(v=>{const li=document.createElement('li');li.textContent=v;$('steps').append(li);});
-}
-function preferredLanguage(){
-  const query=new URLSearchParams(location.search).get('lang');
-  if(query==='zh'||query==='en')return query;
-  try{return localStorage.getItem('baziLang')==='zh'?'zh':'en';}catch(e){return 'en';}
-}
-document.querySelectorAll('[data-zh]').forEach(el=>el.dataset.en=el.textContent);
-function setLang(next){
-  lang=next==='zh'?'zh':'en';
-  document.documentElement.lang=L('en','zh-CN');
-  document.title=L('Free BaZi Calculator & Five Elements Guide | BaZi Elements','免费八字排盘与五行指南 | 八字五行');
-  try{localStorage.setItem('baziLang',lang);const u=new URL(location.href);if(u.searchParams.has('lang')){if(lang==='en')u.searchParams.delete('lang');else u.searchParams.set('lang','zh');history.replaceState(null,'',u.href);}}catch(e){}
-  $('btn-en').setAttribute('aria-pressed',String(lang==='en'));
-  $('btn-zh').setAttribute('aria-pressed',String(lang==='zh'));
-  document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=L(el.dataset.en,el.dataset.zh));
-  document.querySelectorAll('[data-route]').forEach(el=>el.href=el.dataset.route+(lang==='zh'?'?lang=zh':''));
-  Object.entries(options).forEach(([id,items])=>{
-    const select=$(id),old=select.value;select.replaceChildren();
-    items.forEach(([value,en,zh])=>select.add(new Option(L(en,zh),value)));
-    if(items.some(v=>v[0]===old))select.value=old;
-  });
-  $('heroElements').innerHTML=elements.map((e,i)=>'<div><b style="background:'+colors[i]+'">'+elementZh[i]+'</b>'+elName(i)+'</div>').join('');
-  $('preview').textContent=previewOpen?L('Close guide outline','收起指南大纲'):L('Preview guide outline','查看指南大纲');
-  $('shareStatus').textContent='';
-  renderDaily();update();
+  [goals[$('goal').value],'Take one calm breath and check your posture.',approaches[approach]].forEach(v=>{const li=document.createElement('li');li.textContent=v;$('steps').append(li);});
 }
 async function shareBazi(){
-  if(navigator.share){try{await navigator.share({title:'BaZi Elements',text:L('Free BaZi Calculator and Five Elements Guide','免费八字五行与每日生活指南'),url:siteURL});return;}catch(e){if(e.name==='AbortError')return;}}
-  try{await navigator.clipboard.writeText(siteURL);$('shareStatus').textContent=L('Website link copied!','网站链接已复制！');}catch(e){window.prompt(L('Copy website link','复制网站链接'),siteURL);}
+  if(navigator.share){try{await navigator.share({title:'BaZi Elements',text:'Free BaZi Calculator and Five Elements Guide',url:siteURL});return;}catch(e){if(e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(siteURL);$('shareStatus').textContent='Website link copied!';}catch(e){window.prompt('Copy website link',siteURL);}
 }
+Object.entries(options).forEach(([id,items])=>{
+  const select=$(id);
+  items.forEach(item=>{
+    const [val,label]=Array.isArray(item)?item:[item,item];
+    select.add(new Option(label,val));
+  });
+});
+$('heroElements').innerHTML=elements.map((e,i)=>'<div><b style="background:'+colors[i]+'">'+elementZh[i]+'</b>'+e+'</div>').join('');
 $('bd').max=localDate(new Date());
 $('pd').value=localDate(new Date());
-$('btn-en').addEventListener('click',()=>setLang('en'));
-$('btn-zh').addEventListener('click',()=>setLang('zh'));
 document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',update);el.addEventListener('change',update);});
 $('shareBtn').addEventListener('click',shareBazi);
 $('printBtn').addEventListener('click',()=>window.print());
-$('preview').addEventListener('click',()=>{previewOpen=!previewOpen;$('extra').hidden=!previewOpen;$('preview').setAttribute('aria-expanded',String(previewOpen));$('preview').textContent=previewOpen?L('Close guide outline','收起指南大纲'):L('Preview guide outline','查看指南大纲');});
+$('preview').addEventListener('click',()=>{previewOpen=!previewOpen;$('extra').hidden=!previewOpen;$('preview').setAttribute('aria-expanded',String(previewOpen));$('preview').textContent=previewOpen?'Close guide outline':'Preview guide outline';});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderDaily();});
-setLang(preferredLanguage());
+renderDaily();
+update();
 </script>
 </body>
 </html>
