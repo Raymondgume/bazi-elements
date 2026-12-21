@@ -11,7 +11,7 @@
     gtag('js', new Date());
   </script>
   <title>Free BaZi Calculator &amp; Five Elements Guide | BaZi Elements</title>
-  <meta name="description" content="Free BaZi calculator, Four Pillars, Day Master, Five Elements, 2027 Chinese horoscope and a gentle bedtime meditation. No sign-up required.">
+  <meta name="description" content="Free BaZi calculator, Four Pillars, Day Master, Five Elements, 2027 Chinese horoscope and guided rituals. No sign-up required.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://bazi-elements.pages.dev/">
   <meta property="og:type" content="website">
@@ -58,7 +58,7 @@
   a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   .daily{max-width:680px;margin:22px auto 0;background:linear-gradient(135deg,var(--jade-soft),var(--bg));border:1px solid #c8d8d0;border-radius:16px;padding:24px}
   .daily h3{font-size:25px;color:var(--gold)}
-  .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:680px;margin:18px auto}
+  .links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:860px;margin:18px auto}
   .links a{display:block;background:white;border:1px solid var(--border);border-radius:12px;padding:15px;text-decoration:none;font-weight:bold}
   .panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin:0 0 16px;box-shadow:0 8px 24px #1e242107}
   .fields,.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
@@ -82,79 +82,9 @@
   ol,ul{padding-left:22px}
   footer{text-align:center;border-top:1px solid var(--border)}
   [hidden]{display:none!important}
+  @media(max-width:760px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){header,main,footer{padding:14px}.nav{gap:10px 14px;padding:10px 14px;font-size:13px}.fields,.results,.links{grid-template-columns:1fr}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,.daily{padding:16px}input,select{font-size:16px}.primary{width:100%}.hero{padding:14px 0 24px}}
   @media print{body,.panel{background:#fff;box-shadow:none}header,.nav,.hero,#calculator,#earth,#human,#resultHelp,.offer,#learn,button{display:none!important}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{break-inside:avoid}}
-  /* Five Elements bedtime meditation */
-  .meditation{scroll-margin-top:20px;background:#132727;border:1px solid #294342;border-radius:20px;padding:clamp(20px,4vw,36px);color:#f3eee3;margin:0 0 18px}
-  .meditation h2,.meditation h3{color:#f3eee3}
-  .meditation p,.meditation small,.meditation label{color:#c4d2cd}
-  .meditation a{color:#d8bc83}
-  .meditation .eyebrow{color:#d8bc83}
-  .med-intro{max-width:680px;margin:10px auto 20px}
-  .med-heading{text-align:center}
-  .med-player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;background:radial-gradient(ellipse at 25% 45%,#203e3e 0%,#172d2d 45%,#152929 100%);border:1px solid #395654;border-radius:18px;padding:clamp(16px,3vw,28px)}
-  .med-visual{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
-  .med-orb{--med-glow:#d9dedc;--med-duration:7s;display:grid;place-items:center;isolation:isolate;position:relative;width:min(100%,210px);aspect-ratio:1;margin:14px auto;border:1px solid #829c90;border-radius:50%;background:radial-gradient(circle,#284747,#142727 75%);color:#f6f2e8}
-  .med-orb::before,.med-orb::after{content:"";position:absolute;inset:12px;border:1px solid var(--med-glow);border-radius:50%;pointer-events:none;opacity:.5}
-  .med-orb::after{inset:23px;border-color:var(--med-glow);opacity:.25;box-shadow:0 0 30px var(--med-glow)}
-  .med-orb.is-playing::before{animation:med-breathe var(--med-duration) ease-in-out infinite}
-  @keyframes med-breathe{0%,100%{transform:scale(.78);opacity:.38}50%{transform:scale(1.02);opacity:.9}}
-  .med-glyph{position:relative;z-index:1;font:48px/1 Georgia,"Times New Roman",serif;color:#f5f1e8}
-  .med-orb[data-element="Water"]{background:radial-gradient(circle,#202a35,#0f1821 75%);border-color:#8397a9}
-  .med-orb[data-element="Earth"]{background:radial-gradient(circle,#564825,#232b25 75%)}
-  .med-orb[data-element="Fire"]{background:radial-gradient(circle,#6b3730,#2d2c29 75%)}
-  .med-orb[data-element="Wood"]{background:radial-gradient(circle,#345770,#182d31 75%)}
-  .med-orb[data-element="Metal"]{background:radial-gradient(circle,#485654,#243634 75%)}
-  .med-player h3{font-size:24px;margin:0}
-  .med-focus{margin:0;font-size:14px;line-height:1.55}
-  .med-syllable{font:25px/1.25 Georgia,serif;letter-spacing:.5px;color:#f5e5c5;margin:8px 0}
-  .med-status{font-family:system-ui,sans-serif;font-size:13px;font-weight:700;color:#e5d1a5;margin:0}
-  .med-progress{width:100%;height:5px;border:0;border-radius:10px;overflow:hidden;background:#3f5653}
-  .med-progress::-webkit-progress-bar{background:#3f5653;border-radius:10px}
-  .med-progress::-webkit-progress-value{background:#d2b477;border-radius:10px}
-  .med-progress::-moz-progress-bar{background:#d2b477;border-radius:10px}
-  .med-dots{display:flex;justify-content:center;gap:9px;margin:4px 0}
-  .med-dots span{width:10px;height:10px;border-radius:50%;border:1px solid #90a5a0;background:transparent}
-  .med-dots span.current{background:#e0c387;border-color:#e0c387;box-shadow:0 0 0 3px #b3985d33}
-  .med-dots span.done{background:#b6bcb0;border-color:#b6bcb0}
-  .med-controls{display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
-  .med-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .med-settings label{font-size:13px;letter-spacing:0;margin:0 0 5px}
-  .med-settings select{background:#203a39;color:#f3eee3;border-color:#68807b;min-height:44px}
-  .med-check{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer;font-weight:500;margin:0}
-  .med-check input{width:19px;height:19px;min-height:19px;accent-color:#bb9e64;padding:0;margin:0}
-  .med-buttons{display:flex;flex-wrap:wrap;gap:8px}
-  .med-buttons button{margin:0;min-height:44px}
-  .med-buttons .med-start{flex:1 1 100%;color:#142727;background:#dfc184;border-color:#dfc184}
-  .med-buttons .med-start:hover{background:#f0d39a}
-  .med-buttons .med-secondary{flex:1;background:transparent;border-color:#78928b;color:#edf2eb}
-  .med-buttons .med-secondary:hover{background:#365451}
-  .med-buttons button:disabled{opacity:.45}
-  .med-help{font-size:12px;margin:0;line-height:1.55}
-  .med-sequence{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;margin:20px 0;padding:0}
-  .med-sequence li{border:1px solid #3c5755;border-radius:10px;background:#193331;min-width:0;text-align:center;padding:12px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#b9c9c0}
-  .med-sequence li[aria-current="step"]{background:#2b4742;border-color:#dfc184}
-  .med-sequence strong{font-size:14px;color:#f2eee5}
-  .med-sequence .med-chip{width:18px;height:18px;border-radius:50%;border:1px solid #a6b4ad;display:block;background:var(--chip)}
-  .med-sequence .med-word{color:#d6c59c}
-  .med-definition{border-top:1px solid #395654;padding-top:15px;margin-top:17px;font-size:13px}
-  .med-definition summary{cursor:pointer;color:#e0c387;font:600 14px/1.5 system-ui,sans-serif}
-  .med-definition ol li{color:#c4d2cd;margin:6px 0}
-  .meditation .med-table{width:100%;border-collapse:collapse;font:13px/1.5 system-ui,sans-serif;color:#e2e9e2}
-  .med-table th,.med-table td{border-bottom:1px solid #395654;padding:10px 6px;text-align:left;vertical-align:top}
-  .med-table th{color:#e0c387}
-  .meditation :focus-visible{outline:2px solid #efce89;outline-offset:3px}
-  @media(max-width:700px){
-    .med-player{grid-template-columns:1fr;gap:16px}
-    .med-orb{width:min(52vw,180px);margin:5px auto}
-    .med-sequence{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-    .med-sequence li{font-size:10px;padding:8px 2px}
-    .med-sequence strong{font-size:12px}
-    .med-settings select{font-size:16px}
-  }
-  @media(max-width:370px){.med-sequence{grid-template-columns:repeat(3,minmax(0,1fr))}.med-settings{grid-template-columns:1fr}}
-  @media(prefers-reduced-motion:reduce){.med-orb.is-playing::before{animation:none}html{scroll-behavior:auto}}
-  @media print{.meditation{display:none!important}}
   </style>
 </head>
 <body>
@@ -167,7 +97,7 @@
   <a href="/five-elements">Five Elements</a>
   <a href="/horoscope-2027">2027 Horoscope</a>
   <a href="/five-sounds">Five Sounds</a>
-  <a href="#sleep-meditation">Bedtime Meditation</a>
+  <a href="/bedtime-meditation">Bedtime Meditation</a>
 </nav>
 <main>
 <section class="hero">
@@ -211,6 +141,7 @@
     <a href="/five-elements">Explore the Five Elements</a>
     <a href="/horoscope-2027">2027 Chinese Horoscope</a>
     <a href="/five-sounds">Learn the Five Sounds</a>
+    <a href="/bedtime-meditation">Bedtime Meditation</a>
   </div>
   <button class="secondary" type="button" id="shareBtn">Share with a Friend</button>
   <p id="shareStatus" role="status"></p>
@@ -297,87 +228,6 @@
     </ul>
     <a href="/horoscope-2027">Explore the 2027 horoscope guide</a>
   </div>
-</section>
-<section class="meditation" id="sleep-meditation" aria-labelledby="medTitle">
-  <div class="med-heading">
-    <div class="eyebrow">Five Elements · Evening Ritual</div>
-    <h2 id="medTitle">Five Elements Bedtime Meditation</h2>
-    <p class="med-intro">A gentle, free wind-down practice inspired by Chinese Five Elements philosophy. Settle into a comfortable position, breathe naturally, and imagine one symbolic color at a time. Repeat the sounds silently as slow, sustained tones, without any need to listen or speak. <a href="/five-sounds">Explore the Five Sounds guide</a>.</p>
-  </div>
-  <div class="med-player">
-    <div class="med-visual">
-      <p class="med-status" id="medCounter">Ready · 25 breaths per round</p>
-      <div class="med-orb" id="medOrb" data-element="Metal" aria-hidden="true">
-        <span class="med-glyph" id="medGlyph" lang="zh">金</span>
-      </div>
-      <h3 id="medElement" aria-live="polite">Metal · White</h3>
-      <p class="med-focus" id="medFocus">Imagine a gentle white light in the areas associated with the lungs and large intestine.</p>
-      <p class="med-syllable" id="medSyllable">Wu-ma <span lang="zh">呜嘛——</span></p>
-      <div class="med-dots" id="medDots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-      <progress id="medProgress" class="med-progress" max="25" value="0" aria-label="Meditation session progress"></progress>
-      <p id="medMessage" class="med-help" role="status">Let the breathing itself stay easy and natural.</p>
-    </div>
-    <div class="med-controls">
-      <div class="med-settings">
-        <div>
-          <label for="medPace">Visual cue interval</label>
-          <select id="medPace">
-            <option value="0">Self-paced</option>
-            <option value="5">Every 5 seconds</option>
-            <option value="7" selected>Every 7 seconds</option>
-            <option value="10">Every 10 seconds</option>
-          </select>
-        </div>
-        <div>
-          <label for="medRounds">Rounds</label>
-          <select id="medRounds">
-            <option value="1" selected>1 round · 25 breaths</option>
-            <option value="3">3 rounds · 75 breaths</option>
-            <option value="5">5 rounds · 125 breaths</option>
-          </select>
-        </div>
-      </div>
-      <label class="med-check" for="medSound"><input id="medSound" type="checkbox"> Soft tone between elements (optional)</label>
-      <p class="med-help" id="medDuration">Approximate guide length: 2 minutes 55 seconds.</p>
-      <div class="med-buttons">
-        <button type="button" id="medStart" class="med-start">Start meditation</button>
-        <button type="button" id="medNext" class="med-secondary" disabled>Next breath</button>
-        <button type="button" id="medReset" class="med-secondary" disabled>Reset</button>
-      </div>
-      <p class="med-help">The visual interval is only a reminder, never a required breathing rate. Do not hold your breath, breathe unusually deeply or strain. If a pace feels uncomfortable, select Self-paced. You may stop at any time. The guide pauses when the page is hidden; there is no end alarm.</p>
-      <noscript><p>Follow the written sequence below without the interactive guide.</p></noscript>
-    </div>
-  </div>
-
-  <ol class="med-sequence" id="medSequence" aria-label="Five Elements visualization sequence">
-    <li><span class="med-chip" style="--chip:#e7e5df"></span><strong>Metal</strong><span>White</span><span class="med-word">Wu-ma</span></li>
-    <li><span class="med-chip" style="--chip:#101820"></span><strong>Water</strong><span>Black</span><span class="med-word">Mi-ya</span></li>
-    <li><span class="med-chip" style="--chip:#6494b6"></span><strong>Wood</strong><span>Blue</span><span class="med-word">Xi-mi</span></li>
-    <li><span class="med-chip" style="--chip:#b34e43"></span><strong>Fire</strong><span>Red</span><span class="med-word">En</span></li>
-    <li><span class="med-chip" style="--chip:#d1ac58"></span><strong>Earth</strong><span>Yellow</span><span class="med-word">Ma-ha-ha</span></li>
-  </ol>
-
-  <details class="med-definition" open>
-    <summary>How to practice the five-element ritual</summary>
-    <ol>
-      <li>Lie down or sit comfortably. Let your arms and shoulders rest. Keep your breathing soft and natural.</li>
-      <li>For each element, imagine its color and silently sustain its sound cue across one comfortable inhale and exhale (avoid clipped or short syllables). Repeat for five breaths, then move to the next element.</li>
-      <li>Complete the sequence in order: Metal, Water, Wood, Fire and Earth. One round is 25 breaths.</li>
-      <li>If your attention wanders, gently return to the color or sound. There is no need to suppress thoughts, finish every round or force sleep. Let go when you feel ready to rest. Once you know the sequence, you can put your device aside, close your eyes and practice without the interactive guide.</li>
-    </ol>
-    <table class="med-table">
-      <thead><tr><th>Element</th><th>Symbolic focus</th><th>Color</th><th>Sound cue</th></tr></thead>
-      <tbody>
-        <tr><td>Metal</td><td>Lungs &amp; large intestine</td><td>White</td><td>Wu-ma (sustained)</td></tr>
-        <tr><td>Water</td><td>Kidneys &amp; bladder</td><td>Black</td><td>Mi-ya (sustained)</td></tr>
-        <tr><td>Wood</td><td>Liver &amp; gallbladder</td><td>Blue</td><td>Xi-mi (sustained)</td></tr>
-        <tr><td>Fire</td><td>Heart &amp; small intestine</td><td>Red</td><td>En (sustained)</td></tr>
-        <tr><td>Earth</td><td>Spleen &amp; stomach</td><td>Yellow</td><td>Ma-ha-ha (sustained)</td></tr>
-      </tbody>
-    </table>
-    <p class="med-help">The organ associations, colors and sounds are symbolic features of this particular cultural practice. Blue for Wood reflects this sequence; other Wu Xing guides often use green.</p>
-  </details>
-  <p class="med-definition">This is a cultural relaxation exercise, not a treatment for insomnia or a way to change organ function. Research on relaxation alone for chronic insomnia is limited. If sleep difficulties persist or affect daily life, talk to a qualified clinician. Learn more from <a href="https://www.nccih.nih.gov/health/sleep-disorders-and-complementary-health-approaches" rel="noopener noreferrer" target="_blank">NIH NCCIH: sleep disorders and complementary approaches</a>.</p>
 </section>
 <section class="panel" id="learn">
   <div class="eyebrow">Knowledge · Cultural Guide</div>
@@ -609,153 +459,6 @@ function initialize(){
   update();
 }
 initialize();
-</script>
-<script>
-/* A self-contained bedtime guide. No data is sent by this module. */
-(() => {
-  const byId = id => document.getElementById(id);
-  const phases = [
-    {name:'Metal',color:'White',glyph:'金',glow:'#e0e4dc',cue:'Wu-ma',soundZh:'呜嘛',focus:'Imagine a gentle white light in the areas associated with the lungs and large intestine.',hz:392},
-    {name:'Water',color:'Black',glyph:'水',glow:'#a0b4c8',cue:'Mi-ya',soundZh:'咪呀',focus:'Imagine a soft, dark color in the areas associated with the kidneys and bladder.',hz:349.23},
-    {name:'Wood',color:'Blue',glyph:'木',glow:'#85bbd7',cue:'Xi-mi',soundZh:'嘻咪',focus:'Imagine a quiet blue color in the areas associated with the liver and gallbladder.',hz:440},
-    {name:'Fire',color:'Red',glyph:'火',glow:'#e3a092',cue:'En',soundZh:'嗯',focus:'Imagine a soft red color in the areas associated with the heart and small intestine.',hz:523.25},
-    {name:'Earth',color:'Yellow',glyph:'土',glow:'#dcc078',cue:'Ma-ha-ha',soundZh:'嘛哈哈',focus:'Imagine a warm yellow color in the areas associated with the spleen and stomach.',hz:329.63}
-  ];
-  const orb=byId('medOrb'), pace=byId('medPace'), rounds=byId('medRounds'), sound=byId('medSound');
-  const start=byId('medStart'), next=byId('medNext'), reset=byId('medReset');
-  const dots=[...byId('medDots').querySelectorAll('span')], sequence=[...byId('medSequence').querySelectorAll('li')];
-  let state='idle', step=0, total=25, interval=7000, remaining=interval, deadline=0, timer=null, audio=null;
-  let activePhase=-1;
-  const notify = text => { byId('medMessage').textContent=text; };
-  function durationLabel(){
-    const seconds=Number(pace.value)*Number(rounds.value)*25;
-    if(!seconds){byId('medDuration').textContent='Self-paced: move to the next breath when you are ready.';return;}
-    const m=Math.floor(seconds/60),s=seconds%60;
-    byId('medDuration').textContent='Approximate guide length: '+(m?m+' minute'+(m!==1?'s':''):'')+(m&&s?' ':'')+(s?s+' second'+(s!==1?'s':''):'')+'.';
-  }
-  function clearTimer(){
-    if(timer!==null){clearTimeout(timer);timer=null;}
-  }
-  function schedule(){
-    clearTimer();
-    if(state!=='running'||!interval)return;
-    deadline=performance.now()+remaining;
-    timer=setTimeout(()=>{timer=null;advance();},remaining);
-  }
-  async function enableAudio(){
-    if(!sound.checked)return;
-    try{
-      if(!audio){const Context=window.AudioContext||window.webkitAudioContext;if(!Context)throw Error('Audio unavailable');audio=new Context();}
-      if(audio.state==='suspended')await audio.resume();
-    }catch(e){sound.checked=false;notify('Sound is not available on this device. The visual guide will continue.');}
-  }
-  function tone(phase){
-    if(!sound.checked||!audio||audio.state!=='running'||state!=='running')return;
-    try{
-      const osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
-      osc.type='sine';osc.frequency.value=phase.hz;
-      gain.gain.setValueAtTime(0,now);
-      gain.gain.linearRampToValueAtTime(.028,now+.08);
-      gain.gain.exponentialRampToValueAtTime(.0001,now+1.4);
-      osc.connect(gain);gain.connect(audio.destination);
-      osc.start(now);osc.stop(now+1.45);
-    }catch(e){}
-  }
-  function render(){
-    const finished=state==='complete';
-    const displayStep=Math.min(step,total-1);
-    const phaseIndex=state==='idle'?0:Math.floor(displayStep/5)%5;
-    const breath=displayStep%5;
-    const round=Math.floor(displayStep/25)+1;
-    const phase=phases[phaseIndex];
-    orb.dataset.element=phase.name;
-    orb.style.setProperty('--med-glow',phase.glow);
-    orb.style.setProperty('--med-duration',(interval?interval/1000:7)+'s');
-    orb.classList.toggle('is-playing',state==='running'&&interval>0);
-    if(finished){
-      byId('medGlyph').textContent='○';
-      byId('medElement').textContent='Rest in stillness';
-      byId('medFocus').textContent='Let go of the colors and sounds. Rest comfortably in your own time.';
-      byId('medSyllable').textContent='No more counting';
-      byId('medCounter').textContent=total+' of '+total+' breaths · Complete';
-    }else{
-      byId('medGlyph').textContent=phase.glyph;
-      if(activePhase!==phaseIndex||state==='idle'){
-        byId('medElement').textContent=phase.name+' · '+phase.color;
-        byId('medFocus').textContent=phase.focus;
-        byId('medSyllable').innerHTML=phase.cue+' <span lang="zh">'+phase.soundZh+'——</span>';
-      }
-      byId('medCounter').textContent=state==='idle'?'Ready · 25 breaths per round':'Round '+round+' of '+Math.ceil(total/25)+' · Breath '+(breath+1)+' of 5';
-    }
-    activePhase=finished?-1:phaseIndex;
-    dots.forEach((dot,i)=>{
-      dot.classList.toggle('done',finished||(state!=='idle'&&i<breath));
-      dot.classList.toggle('current',!finished&&state!=='idle'&&i===breath);
-    });
-    sequence.forEach((li,i)=>{
-      if(!finished&&state!=='idle'&&i===phaseIndex)li.setAttribute('aria-current','step');
-      else li.removeAttribute('aria-current');
-    });
-    const progress=byId('medProgress');
-    progress.max=total;progress.value=finished?total:step;
-    start.textContent=state==='running'?'Pause meditation':state==='paused'?'Resume meditation':finished?'Start again':'Start meditation';
-    start.setAttribute('aria-pressed',String(state==='running'));
-    pace.disabled=rounds.disabled=state==='running'||state==='paused';
-    next.disabled=state!=='running';
-    reset.disabled=state==='idle';
-  }
-  function advance(){
-    if(state!=='running')return;
-    clearTimer();
-    step++;
-    if(step>=total){
-      state='complete';remaining=interval;render();
-      notify('Round complete. Put the device aside if you wish, and rest without pressure.');
-      return;
-    }
-    remaining=interval;
-    if(step%5===0)tone(phases[Math.floor(step/5)%5]);
-    render();schedule();
-  }
-  function pause(message='Paused. Resume whenever you feel ready.'){
-    if(state!=='running')return;
-    if(interval)remaining=Math.max(0,deadline-performance.now());
-    clearTimer();state='paused';render();notify(message);
-  }
-  function begin(){
-    clearTimer();
-    interval=Number(pace.value)*1000;total=Number(rounds.value)*25;
-    step=0;remaining=interval;activePhase=-1;state='running';
-    render();
-    notify(interval?'Follow the colors only at a comfortable pace.':'Tap Next breath after each natural inhale and exhale.');
-    schedule();
-    if(sound.checked)enableAudio().then(()=>{if(state==='running'&&step===0)tone(phases[0]);});
-  }
-  start.addEventListener('click',()=>{
-    if(state==='running'){pause();return;}
-    if(state==='paused'){
-      state='running';render();notify('Continue gently, at your own pace.');schedule();
-      if(sound.checked)enableAudio();
-      return;
-    }
-    begin();
-  });
-  next.addEventListener('click',advance);
-  reset.addEventListener('click',()=>{
-    clearTimer();state='idle';step=0;interval=Number(pace.value)*1000;remaining=interval;total=Number(rounds.value)*25;
-    activePhase=-1;render();notify('Let the breathing itself stay easy and natural.');
-  });
-  function changeSettings(){
-    if(state==='running'||state==='paused')return;
-    total=Number(rounds.value)*25;interval=Number(pace.value)*1000;remaining=interval;step=0;state='idle';activePhase=-1;
-    durationLabel();render();notify('Let the breathing itself stay easy and natural.');
-  }
-  pace.addEventListener('change',changeSettings);
-  rounds.addEventListener('change',changeSettings);
-  sound.addEventListener('change',()=>{if(sound.checked)enableAudio();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='running')pause('Paused while the page was hidden. Continue in your own time.');});
-  durationLabel();render();
-})();
 </script>
 </body>
 </html>
