@@ -58,7 +58,7 @@
   a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   .daily{max-width:680px;margin:22px auto 0;background:linear-gradient(135deg,var(--jade-soft),var(--bg));border:1px solid #c8d8d0;border-radius:16px;padding:24px}
   .daily h3{font-size:25px;color:var(--gold)}
-  .links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:860px;margin:18px auto}
+  .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:680px;margin:18px auto}
   .links a{display:block;background:white;border:1px solid var(--border);border-radius:12px;padding:15px;text-decoration:none;font-weight:bold}
   .panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin:0 0 16px;box-shadow:0 8px 24px #1e242107}
   .fields,.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
@@ -82,7 +82,6 @@
   ol,ul{padding-left:22px}
   footer{text-align:center;border-top:1px solid var(--border)}
   [hidden]{display:none!important}
-  @media(max-width:760px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){header,main,footer{padding:14px}.nav{gap:10px 14px;padding:10px 14px;font-size:13px}.fields,.results,.links{grid-template-columns:1fr}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,.daily{padding:16px}input,select{font-size:16px}.primary{width:100%}.hero{padding:14px 0 24px}}
   @media print{body,.panel{background:#fff;box-shadow:none}header,.nav,.hero,#calculator,#earth,#human,#resultHelp,.offer,#learn,button{display:none!important}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{break-inside:avoid}}
   </style>
@@ -96,7 +95,6 @@
   <a href="#what-is-bazi">Learn BaZi</a>
   <a href="/five-elements">Five Elements</a>
   <a href="/horoscope-2027">2027 Horoscope</a>
-  <a href="/five-sounds">Five Sounds</a>
   <a href="/bedtime-meditation">Bedtime Meditation</a>
 </nav>
 <main>
@@ -140,8 +138,7 @@
   <div class="links">
     <a href="/five-elements">Explore the Five Elements</a>
     <a href="/horoscope-2027">2027 Chinese Horoscope</a>
-    <a href="/five-sounds">Learn the Five Sounds</a>
-    <a href="/bedtime-meditation">Bedtime Meditation</a>
+    <a href="/bedtime-meditation">Bedtime Meditation &amp; Sounds</a>
   </div>
   <button class="secondary" type="button" id="shareBtn">Share with a Friend</button>
   <p id="shareStatus" role="status"></p>
